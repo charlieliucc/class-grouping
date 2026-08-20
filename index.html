@@ -176,14 +176,24 @@
   .preset-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.preset-head b{font-size:14px}.preset-head a{font-size:12px;color:var(--brand)}
   .preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.preset-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;box-shadow:none}.preset-btn:hover{border-color:#a5b4fc;background:#fafbff}.preset-btn.active{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 1px var(--brand)}.preset-btn b{display:block;font-size:13px}.preset-btn span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px}
   .preset-status{font-size:12px;color:#3730a3;margin-top:8px;min-height:18px}
+  .score-mode-tabs{display:flex;gap:8px;margin:4px 0 8px}
+  .score-mode-tab{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+  .score-mode-tab:hover{border-color:#a5b4fc;background:#fafbff}
+  .score-mode-tab.active{border-color:var(--brand);background:var(--soft);color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+  .score-mode-tab:disabled{opacity:.45;cursor:not-allowed;background:#f9fafb}
   .result-summary{display:grid;grid-template-columns:1.2fr 2fr;gap:12px;margin:14px 0}
   .result-summary .summary-main{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:14px 16px}
   .result-summary .summary-main.warn{border-color:#fed7aa;background:#fff7ed}
   .summary-title{font-size:16px;font-weight:700}.summary-score{font-size:30px;font-weight:800;line-height:1.2;margin:5px 0}.summary-score small{font-size:13px;color:var(--muted);font-weight:600}
+  .indicator-box{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px}.indicator-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.indicator-head h3{margin:0;font-size:15px}.indicator-note{font-size:12px;color:var(--muted)}.indicator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.indicator-item{border:1px solid #e5e7eb;border-radius:9px;padding:8px 10px;background:#fafafa}.indicator-item.warn{border-color:#fdba74;background:#fff7ed}.indicator-item.good{border-color:#bbf7d0;background:#f0fdf4}.indicator-item .ik{font-size:11px;color:var(--muted)}.indicator-item .iv{font-size:17px;font-weight:700;margin:2px 0}.indicator-item .is{font-size:11px;color:var(--muted);line-height:1.35}.indicator-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}.indicator-table th,.indicator-table td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:right}.indicator-table th:first-child,.indicator-table td:first-child{text-align:left}.indicator-table th{color:var(--muted);font-weight:600}.indicator-advice{margin-top:10px;padding:8px 10px;border-radius:8px;background:#f5f7ff;color:#3730a3;font-size:12px;line-height:1.5}.indicator-details summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;padding:2px 0}.indicator-details summary::marker{color:var(--brand)}
+  .indicator-details{display:none}
+  #metrics{display:none}
+  .indicator-item.metric-trigger{cursor:pointer}.indicator-item.metric-trigger:hover{border-color:var(--brand);box-shadow:0 0 0 2px #e0e7ff}.indicator-item.metric-trigger .is{color:var(--brand)}
+  .metric-popup-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}.metric-popup{width:min(560px,100%);max-height:min(78vh,620px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(15,23,42,.25);padding:18px}.metric-popup-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.metric-popup h3{margin:0;font-size:16px}.metric-popup-close{border:0;background:#f1f5f9;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:16px}.metric-popup-body{font-size:13px;line-height:1.6;margin-top:12px}.metric-popup-body table{width:100%;border-collapse:collapse;margin-top:8px}.metric-popup-body th,.metric-popup-body td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:right}.metric-popup-body th:first-child,.metric-popup-body td:first-child{text-align:left}
   .summary-note{font-size:12px;color:var(--muted)}
   .issue-list{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.issue-list h3{margin:0 0 7px;font-size:14px}.issue{font-size:13px;padding:4px 0}.issue.ok{color:#166534}.issue.bad{color:#b91c1c}
   .result-details{margin:16px 0}.result-details>summary{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;background:#fafbff}.result-details[open]>summary{border-radius:12px 12px 0 0;color:var(--brand)}
-  @media(max-width:700px){.result-summary{grid-template-columns:1fr}}
+  @media(max-width:700px){.result-summary{grid-template-columns:1fr}.indicator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.indicator-table{font-size:11px}.indicator-table th,.indicator-table td{padding:5px 4px}}
   @media(max-width:760px){.preset-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:420px){.preset-grid{grid-template-columns:1fr}}
 </style>
@@ -281,18 +291,37 @@
     <div class="card-title"><span class="wz-badge">3</span><h2>设置分班规则</h2></div>
     <p class="sub">共 <b id="stuTotal">0</b> 名学生。配置班级数量，系统支持 <b>6 类约束条件</b>（性别平衡 · 成绩均衡 · 指定条件均衡 · 班级锁定 · 同名避免 · 标签约束），将自动寻找最优均衡方案。</p>
 
+    <div id="modeChooser">
+      <div class="score-mode-tabs" role="tablist" aria-label="分班均衡模式">
+        <button type="button" class="score-mode-tab" data-score-mode="total" role="tab">按总分均衡</button>
+        <button type="button" class="score-mode-tab" data-score-mode="subjects" role="tab">按科目均衡</button>
+      </div>
+      <div class="hint" style="margin:-2px 0 10px">先选择分班均衡模式，再使用对应的常用场景一键配置。</div>
+    </div>
+
     <div class="preset-box">
       <div class="preset-head"><b>常用场景 · 一键配置</b><a href="help.html" target="_blank" rel="noopener">查看选择帮助</a></div>
-      <div class="preset-grid" id="presetGrid">
-        <button type="button" class="preset-btn active" data-preset="ordinary"><b>普通分班</b><span>按总分均衡人数和班级整体水平</span></button>
-        <button type="button" class="preset-btn" data-preset="exam"><b>优秀生均衡</b><span>优秀生打散到各班，不设置重点班</span></button>
-        <button type="button" class="preset-btn" data-preset="foundation"><b>基础薄弱</b><span>及格率、方差、后进生硬均摊</span></button>
-        <button type="button" class="preset-btn" data-preset="layered"><b>全面均衡</b><span>总分 + 各科均衡，兼顾班内层次</span></button>
-        <button type="button" class="preset-btn" data-preset="elite"><b>设置重点班</b><span>优秀生优先进入指定班，其余班级继续均衡</span></button>
-        <button type="button" class="preset-btn" data-preset="weighted"><b>加权综合分</b><span>不同科目设置不同权重后分班</span></button>
-        <button type="button" class="preset-btn" data-preset="custom"><b>自定义</b><span>所有规则由用户自行选择和调整</span></button>
+      <div class="preset-mode-group" data-preset-mode="total">
+        <div class="hint preset-mode-title">模式一：按总分均衡 · 适用于只有总分，或希望控制各班整体成绩差异</div>
+        <div class="preset-grid" id="totalPresetGrid">
+          <button type="button" class="preset-btn active" data-preset="ordinary"><b>标准均衡</b><span>班级人数和总分均值基本均衡</span></button>
+          <button type="button" class="preset-btn" data-preset="total-top"><b>尖子生均衡</b><span>总分前 20% 学生按班硬均摊，防止尖子扎堆</span></button>
+          <button type="button" class="preset-btn" data-preset="total-bottom"><b>低分生均衡</b><span>总分后 20% 学生按班硬均摊，防止低分扎堆</span></button>
+          <button type="button" class="preset-btn" data-preset="total-layered"><b>全层次均衡</b><span>尖子、普通、低分群体及班内层次全面均衡</span></button>
+          <button type="button" class="preset-btn" data-preset="elite"><b>设置重点班</b><span>按总分优先安排指定重点班，其余班继续均衡</span></button>
+        </div>
       </div>
-      <div class="preset-status" id="presetStatus">当前：普通分班。已按所选科目总分/综合分采用基础均衡参数。</div>
+      <div class="preset-mode-group hidden" data-preset-mode="subjects">
+        <div class="hint preset-mode-title">模式二：按科目均衡 · 选择科目和均衡目标后分档打散</div>
+        <div class="preset-grid" id="subjectPresetGrid">
+          <button type="button" class="preset-btn" data-preset="subject"><b>科目基础均衡</b><span>选择语文、数学或英语，按该科分档均衡</span></button>
+          <button type="button" class="preset-btn" data-preset="layered"><b>多科综合均衡</b><span>指定多科综合成绩，兼顾各科均分</span></button>
+          <button type="button" class="preset-btn" data-preset="weighted"><b>重点科目均衡</b><span>为不同科目设置权重，优先拉齐重点科目</span></button>
+          <button type="button" class="preset-btn" data-preset="subject-band"><b>科目分档打散</b><span>按所选科目高、中、低档均匀分配</span></button>
+        </div>
+      </div>
+      <button type="button" class="preset-btn" data-preset="custom" style="margin-top:8px;width:100%"><b>自定义</b><span>自行选择均衡目标和分班规则</span></button>
+      <div class="preset-status" id="presetStatus">当前：标准均衡。班级人数和总分均值基本均衡。</div>
       <div class="tagcfg hidden" id="eliteCfg">
         <div class="ti"><label style="margin:0"><input type="checkbox" id="optElite"> 启用重点班分配</label><span class="pill">重点班</span><select id="eliteClassSel" style="width:110px"></select></div>
         <div class="hint">系统按重点班容量优先安排综合成绩排名靠前的学生；指定班级锁定优先。其余班级继续进行成绩均衡。</div>
@@ -325,12 +354,13 @@
     <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
 
     <div class="toggle"><input type="checkbox" id="optGender" checked><label style="margin:0">性别平衡：各班男女比例基本一致（差异≤1）</label></div>
-    <div class="toggle"><input type="checkbox" id="optScore" checked><label style="margin:0">成绩均衡：按成绩分班，控制各班平均分差异</label></div>
+    <div class="toggle"><input type="checkbox" id="optScore" checked><label id="scoreRuleLabel" style="margin:0">总分均衡：控制各班总分平均值差异</label></div>
     <div class="row" id="scoreCfg">
-      <div><label>成绩分班方式</label><select id="scoreMode"><option value="total">按总分列</option><option value="subjects">按所选科目综合分</option></select>
+      <div><label id="scoreColLabel">总分列</label>
+        <select id="scoreMode" class="hidden" aria-hidden="true"><option value="total">按总分均衡</option><option value="subjects">按科目均衡（综合分）</option></select>
         <select id="scoreCol" multiple size="3"></select>
-        <div class="hint" id="scoreModeHint">若表格含“总分/总成绩/合计”等列，优先按该列分班；没有总分列时可切换为按所选科目综合分。按住 Ctrl/Cmd 可多选。</div></div>
-      <div id="scoreMaxCfg" class="hidden"><label>所选科目满分</label><div id="scoreMaxList"></div><div class="hint">按科目综合分时，系统先将各科换算为百分制，再计算综合分。请填写每个所选科目的满分。</div></div>
+        <div class="hint" id="scoreModeHint">按总分均衡控制各班整体成绩；按科目均衡需要导入科目成绩，并按所选科目计算综合分。按住 Ctrl/Cmd 可多选。</div></div>
+      <div id="scoreMaxCfg" class="hidden"><label>所选科目满分</label><div id="scoreMaxList"></div><div class="hint">按科目均衡时，系统先将各科换算为百分制，再计算综合分。请填写每个所选科目的满分。</div></div>
       <div><label>允许的平均分最大差值</label><input type="number" id="scoreTh" value="3" step="0.5" min="0"></div>
       <div><label>方差极差容忍占比</label><input type="number" id="varTh" value="0.1" step="0.05" min="0"><div class="hint">「各班方差差 ÷ 总体方差」，开启学科方差均衡后超此比例即扣综合均衡度分。</div></div>
     </div>
@@ -347,13 +377,13 @@
       <div class="hint">勾选多项即等权组合（如「平均分+优秀率+及格率」），让综合成绩口径贴合学校评价标准。</div>
     </div>
 
-    <div class="toggle"><input type="checkbox" id="optSubjW"><label style="margin:0">成绩均衡 · 按学科（均分优先级）：每个学科单独设权重，重点科目均分优先拉齐，避免单科畸轻畸重</label></div>
+    <div class="toggle" id="subjWRule"><input type="checkbox" id="optSubjW"><label style="margin:0">学科均分权重：为重点科目设置更高优先级，避免单科畸轻畸重</label></div>
     <div class="tagcfg hidden" id="subjWCfg"></div>
 
-    <div class="toggle"><input type="checkbox" id="optVarScore"><label style="margin:0">学科方差均衡 · 按学科：让各班同一学科的分数波动程度（方差）也接近，消除「均分相同却好班坏班」的两极分化</label></div>
+    <div class="toggle"><input type="checkbox" id="optVarScore"><label id="varRuleLabel" style="margin:0">总分方差均衡：让各班总分的分散程度接近，避免均分相近但层次差异过大</label></div>
     <div class="tagcfg hidden" id="varSubjW"></div>
 
-    <div class="toggle"><input type="checkbox" id="optBand"><label style="margin:0">档位分布均衡 · 按学科：把每个分数段的学生均匀打散到各班，防止尖子扎堆 / 差生扎堆</label></div>
+    <div class="toggle"><input type="checkbox" id="optBand"><label id="bandRuleLabel" style="margin:0">总分档位均衡：把总分高、中、低档学生均匀打散到各班，防止尖子 / 低分生扎堆</label></div>
     <div class="row hidden" id="bandCfg"><div><label>档位步长（分）</label><input type="number" id="bandStep" value="5" step="1" min="1"></div></div>
     <div class="tagcfg hidden" id="bandSubjW"></div>
 
@@ -603,14 +633,30 @@
     return roles.scores.filter(function(k){return totals.indexOf(k)<0;});
   }
   function refreshScoreMode(){
-    var totals=totalScoreCols(), mode=$('scoreMode');
-    if(!totals.length){ mode.value='subjects'; mode.disabled=true; }
-    else { mode.disabled=false; if(mode.value!=='subjects') mode.value='total'; }
-    var useTotal=mode.value==='total' && totals.length;
-    Array.from($('scoreCol').options).forEach(function(o){ o.selected=useTotal?totals.indexOf(o.value)>=0:true; });
+    var totals=totalScoreCols(), subjects=subjectScoreCols(), mode=$('scoreMode');
+    var totalOption=mode.querySelector('option[value="total"]');
+    var subjectOption=mode.querySelector('option[value="subjects"]');
+    totalOption.disabled=!totals.length;
+    subjectOption.disabled=!subjects.length;
+    if(mode.value==='total' && !totals.length) mode.value='subjects';
+    if(mode.value==='subjects' && !subjects.length) mode.value='total';
+    document.querySelectorAll('.score-mode-tab').forEach(function(tab){
+      var selected=tab.dataset.scoreMode===mode.value;
+      tab.classList.toggle('active',selected);
+      tab.setAttribute('aria-selected',selected?'true':'false');
+      tab.disabled=tab.dataset.scoreMode==='total'?!totals.length:!subjects.length;
+    });
+    document.querySelectorAll('.preset-mode-group').forEach(function(group){
+      group.classList.toggle('hidden',group.dataset.presetMode!==mode.value);
+    });
+    var useTotal=mode.value==='total';
+    Array.from($('scoreCol').options).forEach(function(o){
+      o.selected=useTotal?totals.indexOf(o.value)>=0:subjects.indexOf(o.value)>=0;
+    });
+    updateModeRuleUi();
     $('scoreModeHint').textContent=useTotal
       ? '当前按“'+totals.join('、')+'”分班；若要按多科成绩综合，请切换为“按所选科目综合分”。'
-      : '当前按所选成绩列的综合分分班；按住 Ctrl/Cmd 可多选。';
+      : (subjects.length?'当前按所选科目换算后的综合分分班；按住 Ctrl/Cmd 可多选。':'当前数据只有总分，无法按科目均衡。');
     updateScoreMaxVisibility();
   }
   function updateScoreMaxVisibility(){
@@ -658,7 +704,7 @@
 
     // score column selector population
     var sc = $('scoreCol'); sc.innerHTML='';
-    subjectScoreCols().forEach(function(k){
+    totalScoreCols().concat(subjectScoreCols()).filter(function(k,i,a){return a.indexOf(k)===i;}).forEach(function(k){
       var opt=document.createElement('option'); opt.value=k; opt.textContent=k; opt.selected=true; sc.appendChild(opt);
     });
     refreshScoreMode();
@@ -690,6 +736,7 @@
     renderBandW();
     renderVarW();
     updateSubjWeightVisibility();
+    applyScenePreset(totalScoreCols().length?'ordinary':'subject');
     renderLockUI();
     goStep(3, true);
   }
@@ -789,8 +836,27 @@
   }
   function updateSubjWeightVisibility(){
     var sc=$('optScore').checked;
-    $('bandSubjW').classList.toggle('hidden', !(sc && $('optBand').checked));
-    $('varSubjW').classList.toggle('hidden', !(sc && $('optVarScore').checked));
+    var subjectMode=$('scoreMode').value==='subjects';
+    $('bandSubjW').classList.toggle('hidden', !(subjectMode && sc && $('optBand').checked));
+    $('varSubjW').classList.toggle('hidden', !(subjectMode && sc && $('optVarScore').checked));
+  }
+  function updateModeRuleUi(){
+    var subjectMode=$('scoreMode').value==='subjects';
+    $('scoreRuleLabel').textContent=subjectMode
+      ? '科目均衡：按所选科目成绩分班，控制各班对应科目的平均分差异'
+      : '总分均衡：按总分分班，控制各班总分平均值差异';
+    $('scoreColLabel').textContent=subjectMode?'选择均衡科目（可多选）':'识别到的总分列';
+    $('scoreCol').disabled=!subjectMode;
+    $('subjWRule').classList.toggle('hidden',!subjectMode);
+    if(!subjectMode) $('optSubjW').checked=false;
+    $('subjWCfg').classList.toggle('hidden',!subjectMode||!$('optSubjW').checked);
+    $('varRuleLabel').textContent=subjectMode
+      ? '学科方差均衡：让各班同一科目的分数波动程度接近，避免均分相同但层次分化'
+      : '总分方差均衡：让各班总分的分散程度接近，避免均分相近但层次差异过大';
+    $('bandRuleLabel').textContent=subjectMode
+      ? '科目档位均衡：把所选科目各分数段学生均匀打散到各班，防止单科尖子 / 低分生扎堆'
+      : '总分档位均衡：把总分高、中、低档学生均匀打散到各班，防止尖子 / 低分生扎堆';
+    updateSubjWeightVisibility();
   }
   function syncRuleVisibility(){
     $('scoreCfg').classList.toggle('hidden',!$('optScore').checked);
@@ -812,30 +878,35 @@
   }
   function applyScenePreset(name){
     if(name==='custom'){
-      document.querySelectorAll('#presetGrid .preset-btn').forEach(function(btn){btn.classList.toggle('active',btn.dataset.preset==='custom');});
+      document.querySelectorAll('.preset-btn').forEach(function(btn){btn.classList.toggle('active',btn.dataset.preset==='custom');});
       $('presetStatus').textContent='当前：自定义。请自行选择和调整下方所有分班规则，系统不会自动覆盖您的设置。';
       activePreset='custom';
       return;
     }
     var presets={
-      ordinary:{label:'普通分班',modes:['avg'],scoreTh:3,varTh:.1,subj:false,variance:false,band:false,groups:false,restarts:200,text:'按所选科目总分/综合分进行基础均衡，适合普通分班。'},
-      exam:{label:'优秀生均衡',modes:['avg','excellent'],scoreTh:2,varTh:.1,subj:true,variance:false,band:true,bandStep:5,groups:false,restarts:400,text:'优秀生打散到各班，不设置重点班；平均分与优秀率并重，并按 5 分档位进行平行均衡。'},
-      foundation:{label:'基础薄弱',modes:['avg','pass'],scoreTh:3,varTh:.12,subj:false,variance:true,band:false,groups:true,restarts:350,text:'平均分与及格率并重，开启学科方差，并自动均摊综合成绩 60 分及以下学生。'},
-      layered:{label:'全面均衡',modes:['avg','median'],scoreTh:2.5,varTh:.1,subj:true,variance:true,band:true,bandStep:10,groups:false,restarts:500,text:'总分 + 各科均衡，同时关注中位分、学科方差与分数档位。'},
-      elite:{label:'设置重点班',modes:['avg','excellent'],scoreTh:3,varTh:.1,subj:true,variance:false,band:false,groups:false,restarts:300,elite:true,text:'优秀生优先进入指定重点班，其余班级继续均衡；不要求所有班级档位完全均匀。'},
-      weighted:{label:'加权综合分',modes:['avg'],scoreTh:3,varTh:.1,subj:true,variance:false,band:false,groups:false,restarts:300,text:'按不同科目权重计算综合分；适合重点科目权重不同的分班场景。'}
+      ordinary:{label:'标准均衡',mode:'total',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:false,bandStep:10,groups:null,restarts:250,text:'班级人数和总分均值基本均衡。'},
+      'total-top':{label:'尖子生均衡',mode:'total',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:'top',restarts:400,text:'总分前 20% 学生按班硬均摊，同时保持总分均值接近。'},
+      'total-bottom':{label:'低分生均衡',mode:'total',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:'bottom',restarts:400,text:'总分后 20% 学生按班硬均摊，同时保持总分均值接近。'},
+      'total-layered':{label:'全层次均衡',mode:'total',modes:['avg','median'],scoreTh:2,varTh:.1,subjW:false,variance:true,band:true,bandStep:5,bandPenalty:14,bandPower:2,groups:'both',restarts:650,refineSteps:6000,text:'同时硬均摊总分前 20% 与后 20% 学生，并优先拉齐 5 分档、均值和班内层次。'},
+      elite:{label:'设置重点班',mode:'total',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:false,groups:null,restarts:350,elite:true,text:'按总分从高到低优先填充指定重点班，其余班级继续保持人数和总分均衡。'},
+      subject:{label:'科目基础均衡',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:true,bandStep:10,groups:false,restarts:250,text:'按所选科目均值和分数档位均匀分配。'},
+      layered:{label:'多科综合均衡',mode:'subjects',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:true,variance:true,band:true,bandStep:10,groups:false,restarts:500,text:'按指定多科综合分均衡，同时关注各科均分、方差和档位。'},
+      weighted:{label:'重点科目均衡',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:true,variance:false,band:false,groups:false,restarts:300,text:'按不同科目权重计算综合分，优先拉齐重点科目。'},
+      'subject-band':{label:'科目分档打散',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:false,restarts:350,text:'按所选科目的高、中、低分档，将学生均匀分配到各班。'}
     };
     var p=presets[name]||presets.ordinary;
     activePreset=name;
     $('optGender').checked=!p.elite; $('optScore').checked=true; $('optCalc').checked=true; $('optElite').checked=!!p.elite;
-    $('optSubjW').checked=p.subj; $('optVarScore').checked=p.variance; $('optBand').checked=p.band; $('optGroups').checked=p.groups;
+    $('optSubjW').checked=!!p.subjW; $('optVarScore').checked=p.variance; $('optBand').checked=p.band; $('optGroups').checked=!!p.groups;
     $('optSameName').checked=true; $('optTags').checked=false;
     $('scoreTh').value=p.scoreTh; $('varTh').value=p.varTh; $('bandStep').value=p.bandStep||5; $('restartCount').value=p.restarts;
+    $('scoreMode').value=p.mode;
     $('calcExcell').value=90; $('calcPass').value=60; $('calcGrade').value=85;
     document.querySelectorAll('.calc-mode').forEach(function(c){c.checked=p.modes.indexOf(c.value)>=0;});
     Array.from($('scoreCol').options).forEach(function(o){o.selected=true;});
+    refreshScoreMode();
     renderSubjW(); renderBandW(); renderVarW();
-    if(p.subj){
+    if(p.subjW){
       $('subjWCfg').querySelectorAll('input[data-subj]').forEach(function(inp){
         var k=inp.dataset.subj||'';
         inp.value=/数学|物理|化学|数理/.test(k)?2.5:(/语文|英语/.test(k)?2:1);
@@ -849,19 +920,24 @@
     }
     $('groupsList').innerHTML='';
     if(p.groups){
-      addGroupRow();
-      var row=$('groupsList').querySelector('.grp');
-      row.querySelector('.grp-label').value='后进生均摊';
-      row.querySelector('.grp-type').value='score'; updateGroupRow(row);
-      row.querySelector('.grp-subj').value='__all__';
-      var scoreInputs=row.querySelectorAll('.grp-score input.grp-min');
-      if(scoreInputs[0]) scoreInputs[0].value='';
-      var maxInput=row.querySelector('.grp-score input.grp-max'); if(maxInput) maxInput.value='60';
+      var addRankPresetGroup=function(label,min,max){
+        addGroupRow();
+        var rows=$('groupsList').querySelectorAll('.grp'), row=rows[rows.length-1];
+        row.querySelector('.grp-label').value=label;
+        row.querySelector('.grp-type').value='rank'; updateGroupRow(row);
+        var minInput=row.querySelector('.grp-rank input.grp-min');
+        var maxInput=row.querySelector('.grp-rank input.grp-max');
+        if(minInput) minInput.value=min==null?'':String(min);
+        if(maxInput) maxInput.value=max==null?'':String(max);
+      };
+      var groupSize=Math.max(1,Math.ceil(students.length*.2));
+      if(p.groups==='top'||p.groups==='both') addRankPresetGroup('总分前20%均摊',1,groupSize);
+      if(p.groups==='bottom'||p.groups==='both') addRankPresetGroup('总分后20%均摊',students.length-groupSize+1,students.length);
     }
     renderEliteClassSelect();
     if(p.elite) $('eliteClassSel').value='1';
     syncRuleVisibility();
-    document.querySelectorAll('#presetGrid .preset-btn').forEach(function(btn){btn.classList.toggle('active',btn.dataset.preset===name);});
+    document.querySelectorAll('.preset-btn').forEach(function(btn){btn.classList.toggle('active',btn.dataset.preset===name);});
     $('presetStatus').textContent='当前：'+p.label+'。'+p.text;
   }
   function groupSpecs(){
@@ -1268,7 +1344,7 @@
           var bw=(settings.bandWeights && Object.prototype.hasOwnProperty.call(settings.bandWeights,sub))?Math.max(0,settings.bandWeights[sub]||0):1;
           var bmap={};
           classes.forEach(function(cl,ci){ cl.forEach(function(s){ var v=num(s.scores[sub]); if(isNaN(v))return; var b=Math.floor(v/step); if(!bmap[b]) bmap[b]=[]; bmap[b][ci]=(bmap[b][ci]||0)+1; }); });
-          Object.keys(bmap).forEach(function(b){ var full=[]; for(var ci=0;ci<N;ci++) full.push(bmap[b][ci]||0); var mx=Math.max.apply(null,full), mn=Math.min.apply(null,full); cost+=(mx-mn)*6*bw; });
+          Object.keys(bmap).forEach(function(b){ var full=[]; for(var ci=0;ci<N;ci++) full.push(bmap[b][ci]||0); var mx=Math.max.apply(null,full), mn=Math.min.apply(null,full); var bandDiff=mx-mn; var bandPenalty=settings.bandPenalty||6; var bandPower=settings.bandPower||1; cost+=Math.pow(bandDiff,bandPower)*bandPenalty*bw; });
         });
       }
     }
@@ -1431,9 +1507,10 @@
     var RESTARTS=parseInt($('restartCount').value,10);
     if(isNaN(RESTARTS)||RESTARTS<1){ RESTARTS=200; }
     if(RESTARTS>2000){ RESTARTS=2000; }
-    var workloadCap=Math.max(20,Math.floor(120000/Math.max(1,students.length)));
+    var workloadCap=Math.max(20,Math.floor(400000/Math.max(1,students.length)));
     if(RESTARTS>workloadCap)RESTARTS=workloadCap;
-    settings.refineSteps=Math.max(1200,Math.min(4000,Math.floor(300000/Math.max(1,students.length))));
+    var defaultRefineSteps=Math.floor(300000/Math.max(1,students.length));
+    settings.refineSteps=Math.max(1200,Math.min(6000,settings.refineSteps||defaultRefineSteps));
     var costs=[];
     var prog=$('runProgress'), fill=$('progFill'), ptext=$('progText');
     show(prog);
@@ -1874,7 +1951,7 @@
     $('studentMoveBtn').addEventListener('click',function(){
       var to=parseInt($('studentMoveClass').value,10), from=classIndex;
       if(to===from){ hide(box); return; }
-      if(ctx.caps[to]!=null && lastResult.classes[to].length>=ctx.caps[to]){ alert('目标班级已达到容量上限。'); return; }
+      // 手动调整允许突破自动分班时的容量限制；结果页会继续刷新人数与容量指征，供用户自行判断。
       var source=lastResult.classes[from], target=lastResult.classes[to], pos=source.indexOf(s);
       if(pos<0) return;
       source.splice(pos,1); target.push(s);
@@ -1966,6 +2043,86 @@
         +'<div class="issue-list"><h3>发现 '+lines.length+' 项需要关注的问题</h3>'
         +lines.map(function(x){return '<div class="issue bad">✗ '+x+'</div>';}).join('')
         +'<div class="issue" style="margin-top:6px;color:var(--muted)">建议调整设置后重新分班，或人工微调少数学生。</div></div></div>';
+    }
+    // 结果页统一使用下方的优化参考指征，不再显示旧的完成摘要和核验模块。
+    msg.innerHTML='';
+
+    // 将当前方案的关键指征集中展示，便于下一轮调整时判断应该加强哪一类均衡。
+    var indicatorRows=classes.map(function(cl,ci){
+      var vals=cl.filter(function(s){return !s._scoreMissing&&isFinite(s._score);}).map(function(s){return s._score;});
+      var avg=vals.length?vals.reduce(function(x,v){return x+v;},0)/vals.length:null;
+      var variance=vals.length?vals.reduce(function(x,v){return x+(v-avg)*(v-avg);},0)/vals.length:null;
+      var sd=variance==null?null:Math.sqrt(variance);
+      var sorted=vals.slice().sort(function(x,y){return x-y;}), mid=sorted.length?(sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2):null;
+      return {index:ci+1,size:cl.length,avg:avg,median:mid,sd:sd,variance:variance,highest:sorted.length?sorted[sorted.length-1]:null,lowest:sorted.length?sorted[0]:null};
+    });
+    var varRatio=a.overallVar>0?a.compVarRange/a.overallVar:0;
+    var maxBand=0; Object.keys(a.bandImb||{}).forEach(function(k){maxBand=Math.max(maxBand,a.bandImb[k]);});
+    var bandDetails=[];
+    if(settings.band){
+      var detailStep=settings.bandStep||5;
+      (scoreCols||[]).forEach(function(sub){
+        var map={};
+        classes.forEach(function(cl,ci){cl.forEach(function(s){var v=num(s.scores[sub]);if(isNaN(v))return;var key=Math.floor(v/detailStep);if(!map[key])map[key]=Array(N).fill(0);map[key][ci]++;});});
+        Object.keys(map).forEach(function(key){var counts=map[key],diff=Math.max.apply(null,counts)-Math.min.apply(null,counts);bandDetails.push({subject:sub,low:Number(key)*detailStep,high:(Number(key)+1)*detailStep-0.01,total:counts.reduce(function(x,y){return x+y;},0),counts:counts,diff:diff});});
+      });
+      bandDetails.sort(function(x,y){return y.diff-x.diff||y.total-x.total;});
+    }
+    var extremeDiff=function(values,formatter){var valid=values.filter(function(x){return x.value!=null&&isFinite(x.value);});if(!valid.length)return '—';var lo=valid.reduce(function(a,b){return b.value<a.value?b:a;}),hi=valid.reduce(function(a,b){return b.value>a.value?b:a;});return formatter(hi.value-lo.value);};
+    var indicatorItems=[
+      ['班级数',N+' 个','总人数 '+total+' 人','good'],
+      ['综合均衡度',bs.score.toFixed(1)+'/100',scoreLabel(bs.score),bs.score>=85?'good':(bs.score<70?'warn':'')],
+      ['人数极差',a.sizeDiff+' 人','各班 '+a.sizes.join(' / ')+' 人',a.sizeDiff<=1?'good':'warn','metric-trigger'],
+      ['性别分布','男 '+bg.boys+' / 女 '+bg.girls,settings.balanceGender?'已启用平衡':'未启用平衡',!settings.balanceGender|| (a.gDiff['男']<=1&&a.gDiff['女']<=1)?'good':'warn'],
+      ['平均分极差',a.compAvgRange.toFixed(2)+' 分','目标 ≤ '+th.toFixed(1)+' 分',a.compAvgRange<=th?'good':'warn','metric-trigger'],
+      ['中位数极差',a.medianRange.toFixed(2)+' 分','反映班级中部水平',a.medianRange<=th*1.5?'good':'warn','metric-trigger'],
+      ['方差极差',a.compVarRange.toFixed(2),'占总体方差 '+(varRatio*100).toFixed(1)+'%',!settings.varScore||varRatio<=(settings.varTh||.1)?'good':'warn','metric-trigger'],
+      ['档位最大极差',settings.band?(maxBand+' 人'):'未启用',settings.band?'每档各班人数最大差 · 点击查看具体分布':'未启用档位均衡',!settings.band||maxBand<=1?'good':'warn',settings.band?'metric-trigger':''],
+      ['男生极差',a.gDiff['男']+' 人','各班男生人数差',!settings.balanceGender||a.gDiff['男']<=1?'good':'warn','metric-trigger'],
+      ['女生极差',a.gDiff['女']+' 人','各班女生人数差',!settings.balanceGender||a.gDiff['女']<=1?'good':'warn','metric-trigger'],
+      ['最高分极差',extremeDiff(indicatorRows.map(function(r){return {label:r.index+'班',value:r.highest};}),function(v){return v.toFixed(2)+' 分'}),'各班最高分差异 · 点击查看','', 'metric-trigger'],
+      ['最低分极差',extremeDiff(indicatorRows.map(function(r){return {label:r.index+'班',value:r.lowest};}),function(v){return v.toFixed(2)+' 分'}),'各班最低分差异 · 点击查看','', 'metric-trigger']
+    ];
+    var advice=[];
+    if(settings.band&&maxBand>1) advice.push('档位分布仍有差异，下一轮可提高档位权重或放宽特殊群体硬约束。');
+    if(settings.varScore&&varRatio>(settings.varTh||.1)) advice.push('班内层次差异偏大，下一轮优先增加方差均衡权重。');
+    if(settings.balanceScore&&a.compAvgRange>th) advice.push('班级平均分未达到目标，可提高随机重启次数或适当放宽其他硬约束。');
+    if(!advice.length) advice.push('当前主要指征均在目标范围内，可保留方案；如需继续优化，优先关注档位和方差的相对变化。');
+    function extremePair(values, formatter){
+      var valid=values.filter(function(x){return x.value!=null&&isFinite(x.value);});
+      if(!valid.length)return '暂无有效数据';
+      var lo=valid.reduce(function(a,b){return b.value<a.value?b:a;}), hi=valid.reduce(function(a,b){return b.value>a.value?b:a;});
+      return '最高：'+hi.label+'（'+formatter(hi.value)+'）<br>最低：'+lo.label+'（'+formatter(lo.value)+'）<br>两班相差：'+formatter(hi.value-lo.value);
+    }
+    var avgDetail=extremePair(indicatorRows.map(function(r){return {label:r.index+'班',value:r.avg};}),function(v){return v.toFixed(2)+' 分';});
+    var medianDetail=extremePair(indicatorRows.map(function(r){return {label:r.index+'班',value:r.median};}),function(v){return v.toFixed(2)+' 分';});
+    var varianceDetail=extremePair(indicatorRows.map(function(r){return {label:r.index+'班',value:r.variance};}),function(v){return v.toFixed(2);});
+    var genderDetail=function(gender){return extremePair(classes.map(function(cl,ci){return {label:(ci+1)+'班',value:cl.filter(function(s){return s.gender===gender;}).length};}),function(v){return v+' 人';});};
+    var bandDetailHtml=bandDetails.length?'<table><thead><tr><th>科目 / 分数档</th><th>各班人数</th><th>该档总人数</th></tr></thead><tbody>'+bandDetails.filter(function(x){return x.diff===bandDetails[0].diff;}).slice(0,5).map(function(x){return '<tr><td>'+esc(x.subject)+' '+x.low.toFixed(0)+'–'+x.high.toFixed(0)+'</td><td>'+x.counts.join('、')+'</td><td>'+x.total+' 人</td></tr>';}).join('')+'</tbody></table>':'暂无档位数据';
+    var sizeDetail=extremePair(a.sizes.map(function(v,i){return {label:(i+1)+'班',value:v};}),function(v){return v+' 人';});
+    var highestDetail=extremePair(indicatorRows.map(function(r){return {label:r.index+'班',value:r.highest};}),function(v){return v.toFixed(2)+' 分';});
+    var lowestDetail=extremePair(indicatorRows.map(function(r){return {label:r.index+'班',value:r.lowest};}),function(v){return v.toFixed(2)+' 分';});
+    var metricDetails=[null,null,sizeDetail,null,avgDetail,medianDetail,varianceDetail,bandDetailHtml,genderDetail('男'),genderDetail('女'),highestDetail,lowestDetail];
+    var metricExplanations=[null,null,'比较各班人数最多和最少的差距；数值越大，班级人数越不均匀。',null,'比较各班平均分最高班与最低班的分数差；反映班级整体成绩是否接近。','比较各班中位数最高班与最低班的分数差；反映各班中间层学生的成绩水平是否接近。','比较各班成绩方差最高班与最低班的差；反映班内高低分分布和层次结构是否接近。','找出分数档中各班人数差异最大的档位；反映高、中、低分学生是否在班级间打散。','比较各班男生人数最多班与最少班的差；反映男生性别结构是否均衡。','比较各班女生人数最多班与最少班的差；反映女生性别结构是否均衡。','比较各班最高分最高班与最低班的差；反映尖子生最高分是否集中。','比较各班最低分最高班与最低班的差；反映低分端是否集中在某些班。'];
+    var indicatorHtml='<div class="indicator-box"><div class="indicator-head"><h3>数据看板</h3><span class="indicator-note">当前分班结果及优化参考指征</span></div><div class="indicator-grid">';
+    indicatorItems.forEach(function(item,index){indicatorHtml+='<div class="indicator-item '+item[3]+' '+(item[4]||'')+'"'+(item[4]?' role="button" tabindex="0" title="点击查看班级间具体差异" data-metric-index="'+index+'"':'')+'><div class="ik">'+item[0]+'</div><div class="iv">'+item[1]+'</div><div class="is">'+item[2]+'</div></div>';});
+    indicatorHtml+='</div><div class="indicator-advice"><b>优化提示：</b>'+advice.join(' ')+'</div></div>';
+    document.querySelectorAll('.indicator-box').forEach(function(box){box.remove();});
+    msg.insertAdjacentHTML('afterend',indicatorHtml);
+    document.querySelectorAll('.metric-trigger').forEach(function(trigger){
+      var showMetric=function(){
+        var idx=parseInt(trigger.dataset.metricIndex,10), popup=document.createElement('div');
+        popup.className='metric-popup-backdrop'; popup.innerHTML='<div class="metric-popup" role="dialog" aria-modal="true"><div class="metric-popup-head"><h3>'+indicatorItems[idx][0]+' · 班级差异</h3><button class="metric-popup-close" type="button" aria-label="关闭">×</button></div><div class="metric-popup-body"><div class="indicator-advice"><b>指标说明：</b>'+metricExplanations[idx]+'</div>'+metricDetails[idx]+'</div></div>';
+        document.body.appendChild(popup); var close=function(){popup.remove();}; popup.querySelector('.metric-popup-close').addEventListener('click',close); popup.addEventListener('click',function(e){if(e.target===popup)close();});
+      };
+      trigger.addEventListener('click',showMetric); trigger.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showMetric();}});
+    });
+    if(settings.band&&bandDetails.length){
+      var topBands=bandDetails.filter(function(x){return x.diff===bandDetails[0].diff;}).slice(0,5);
+      var bandHtml='<details class="indicator-box indicator-details"><summary>查看最大档位极差的具体分布（最大 '+bandDetails[0].diff+' 人）</summary><div class="indicator-head"><h3>最大档位极差的具体分布</h3><span class="indicator-note">步长 '+detailStep+' 分，最多展示 5 个并列档位</span></div><table class="indicator-table"><thead><tr><th>科目</th><th>分数档</th><th>该档总人数</th><th>各班人数</th><th>极差</th></tr></thead><tbody>';
+      topBands.forEach(function(row){bandHtml+='<tr><td>'+esc(row.subject)+'</td><td>'+row.low.toFixed(0)+'–'+row.high.toFixed(0)+'</td><td>'+row.total+' 人</td><td>'+row.counts.join('、')+'</td><td>'+row.diff+' 人</td></tr>';});
+      bandHtml+='</tbody></table></details>';
+      document.querySelector('.indicator-box').insertAdjacentHTML('afterend',bandHtml);
     }
 
     var grid=$('classGrid'); grid.innerHTML='';
@@ -2158,7 +2315,7 @@
     var runBtnrow=btnrows[btnrows.length-1];
     var hr=card.querySelector('hr');
     var nodes=[
-      card.querySelector('.card-title'), card.querySelector('.sub'), card.querySelector('.preset-box'),
+      card.querySelector('.card-title'), card.querySelector('.sub'), byId('modeChooser'), card.querySelector('.preset-box'),
       core,
       parentOf('optGender'), parentOf('optScore'), byId('scoreCfg'),
       parentOf('optCalc'), byId('calcCfg'),
@@ -2180,17 +2337,17 @@
       items.forEach(function(node){ if(node) body.appendChild(node); });
       box.appendChild(head); box.appendChild(body); return box;
     };
-    var title=card.querySelector('.card-title'), sub=card.querySelector('.sub'), preset=card.querySelector('.preset-box');
+    var title=card.querySelector('.card-title'), sub=card.querySelector('.sub'), modeChooser=byId('modeChooser'), preset=card.querySelector('.preset-box');
     var basicCard=makeCard('基础配置','班级数量、人数方案与计算稳定性',[core],'basic-card');
     var scoreCard=makeCard('成绩与性别均衡','先确定整体平衡目标，再细化成绩口径',[parentOf('optGender'),parentOf('optScore'),byId('scoreCfg'),hr]);
     var calcCard=makeCard('成绩评价口径','选择学校实际使用的综合评价方式',[parentOf('optCalc'),byId('calcCfg')]);
-    var detailCard=makeCard('学科细化','控制单科权重、波动和档位分布',[parentOf('optSubjW'),byId('subjWCfg'),parentOf('optVarScore'),byId('varSubjW'),parentOf('optBand'),byId('bandCfg'),byId('bandSubjW')]);
+    var detailCard=makeCard('方差与档位分布','控制权重、波动和档位分布',[parentOf('optSubjW'),byId('subjWCfg'),parentOf('optVarScore'),byId('varSubjW'),parentOf('optBand'),byId('bandCfg'),byId('bandSubjW')]);
     var specialCard=makeCard('特殊约束','处理条件组、锁定学生、同名和标签',[parentOf('optGroups'),byId('groupsCfg'),parentOf('optLock'),byId('lockCfg'),parentOf('optSameName'),parentOf('optTags'),byId('tagCfg')]);
-    [title,sub,preset,basicCard,scoreCard,calcCard,detailCard,specialCard,byId('settingWarn'),runBtnrow,byId('runProgress')].forEach(function(node){ if(node) card.appendChild(node); });
+    [title,sub,modeChooser,preset,basicCard,scoreCard,calcCard,detailCard,specialCard,byId('settingWarn'),runBtnrow,byId('runProgress')].forEach(function(node){ if(node) card.appendChild(node); });
     [
       ['optGender','基础均衡'],
       ['optCalc','成绩评价口径'],
-      ['optSubjW','学科细化'],
+      ['optSubjW','方差与档位分布'],
       ['optGroups','特殊约束']
     ].forEach(function(item){
       var section=parentOf(item[0]);
@@ -2206,7 +2363,7 @@
   $('exportExcelBtn').addEventListener('click',exportExcel);
   $('exportCsvBtn').addEventListener('click',exportCSV);
   $('printBtn').addEventListener('click',function(){ window.print(); });
-  document.querySelectorAll('#presetGrid .preset-btn').forEach(function(btn){
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
     btn.addEventListener('click',function(){ applyScenePreset(btn.dataset.preset); });
   });
 
@@ -2260,6 +2417,15 @@
     refreshScoreMode();
     renderBandW();
     renderVarW();
+  });
+  document.querySelectorAll('.score-mode-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      if(this.disabled) return;
+      $('scoreMode').value=this.dataset.scoreMode;
+      refreshScoreMode();
+      renderBandW();
+      renderVarW();
+    });
   });
   $('optGroups').addEventListener('change',function(){
     if(this.checked){ show($('groupsCfg')); if(!document.querySelector('#groupsList .grp')) addGroupRow(); }
