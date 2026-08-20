@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能分班系统 · 规则帮助</title>
+<style>
+  :root{--bg:#f5f7fb;--card:#fff;--ink:#1f2937;--muted:#64748b;--brand:#4f46e5;--soft:#eef2ff;--line:#e5e7eb;--ok:#166534;--warn:#9a3412}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  .hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:16px 20px 14px}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}.hero h1{margin:0 0 2px;font-size:20px;letter-spacing:.5px}.hero p{margin:0;opacity:.92;font-size:13px}.back{display:inline-block;margin-top:10px;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 11px;text-decoration:none;font-size:12px;background:rgba(255,255,255,.12)}
+  main{max-width:980px;margin:18px auto 50px;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  h2{font-size:18px;margin:0 0 8px} h3{font-size:15px;margin:18px 0 4px} p{margin:6px 0;color:#334155}.muted{color:var(--muted);font-size:13px}.tip{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--ok);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}.warn{background:#fff7ed;border:1px solid #fed7aa;color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#f8fafc;white-space:nowrap}.pill{display:inline-block;background:var(--soft);color:#3730a3;border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.flow div{background:#fafbff;border:1px solid #c7d2fe;border-radius:10px;padding:9px;text-align:center;font-size:13px}.flow b{display:block;color:var(--brand)}
+  ul{margin:6px 0 0;padding-left:22px}li{margin:3px 0}.anchor{scroll-margin-top:12px}@media(max-width:650px){.flow{grid-template-columns:1fr 1fr}table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><h1>规则帮助 · 什么时候启用哪些均衡规则</h1><p>先明确学校评价口径，再按数据质量和管理目标逐层增加约束。规则越多，越要关注是否存在不可同时满足的条件。</p><a class="back" href="index.html">← 返回分班系统</a></div></header>
+<main>
+  <section class="card"><h2>推荐操作顺序</h2><p>大多数班级分配建议从基础规则开始，只有在确有管理需求时再启用专项规则。</p><div class="flow"><div><b>1 · 先开</b>人数、性别</div><div><b>2 · 再开</b>成绩核算、成绩均衡</div><div><b>3 · 按需开</b>学科权重、方差、档位</div><div><b>4 · 最后开</b>条件组、锁定、标签</div></div><div class="tip">第一次使用建议先用“平均分 + 性别平衡”跑一版，确认字段和成绩范围正确后，再逐项增加规则并比较综合均衡度。</div></section>
+  <section class="card" id="score"><h2>成绩核算方式：先统一“综合成绩”口径</h2><p>用于把多科成绩合成为分班比较依据。勾选的项目会按等权组合，适用于学校确实采用这些指标评价班级的情况。</p><table><thead><tr><th>核算项</th><th>适合什么时候启用</th><th>注意事项</th></tr></thead><tbody>
+    <tr><td><span class="pill">平均分</span></td><td>学校主要看各班总体平均分；默认应保留。</td><td>最直观，但可能掩盖高分段和低分段结构。</td></tr>
+    <tr><td><span class="pill">优秀率</span></td><td>学校希望各班优秀生比例接近，避免尖子生集中。</td><td>需设置学校认可的优秀线；样本较小时波动明显。</td></tr>
+    <tr><td><span class="pill">及格率</span></td><td>学校更重视基础达标和整体合格率。</td><td>适合基础差异较大的年级；不要只看及格率。</td></tr>
+    <tr><td><span class="pill">等级率</span></td><td>学校按 A/B/C 等等级线考核，或有明确等级分界。</td><td>等级线应与校内口径一致，避免与优秀线重复代表同一层次。</td></tr>
+    <tr><td><span class="pill">中位分</span></td><td>成绩有极端高分/低分，想减少异常值影响。</td><td>更稳健，但不等价于平均分；建议和平均分组合使用。</td></tr>
+  </tbody></table><div class="warn">没有明确学校口径时，不要一次勾选全部项目。组合越多，综合成绩含义越复杂；通常选择 1–3 项即可。</div></section>
+  <section class="card" id="subject"><h2>成绩均衡 · 按学科（均分优先级）</h2><p>让各学科单独参与均衡，并通过权重表达学校的重点科目。</p><ul><li><b>启用：</b>数学、语文等学科重要性不同，或只看综合分会出现某一科明显偏科。</li><li><b>不启用：</b>各科权重相同，且综合成绩已经足以代表学校口径。</li><li><b>怎么设：</b>普通科目权重 1；重点科目可设 2–3。不要把所有重点科目都设高，否则权重差异会失去意义。</li></ul></section>
+  <section class="card" id="variance"><h2>学科方差均衡 · 按学科</h2><p>控制每个班同一学科内部的分数波动，解决“各班均分差不多，但一个班两极分化严重”的问题。</p><ul><li><b>启用：</b>班级规模较大、成绩分布差异明显，或学校重视班级内部的层次均衡。</li><li><b>不启用：</b>学生数量少、成绩缺失多，或只要求班级平均分接近。</li><li><b>怎么设：</b>优先对数学、语文等核心学科开启；多个学科可分别设置权重。</li></ul><div class="tip">方差是“班内波动程度”，不是平均分。开启后综合分可能略低，但班级内部结构通常更均匀。</div></section>
+  <section class="card" id="band"><h2>档位分布均衡 · 按学科</h2><p>把每个分数段的学生打散到各班，防止尖子扎堆或低分学生扎堆。</p><ul><li><b>启用：</b>年级成绩呈明显梯度，学校希望每班都有相近数量的高、中、低档学生。</li><li><b>不启用：</b>学生很少、成绩大量缺失，或学校只关心平均分。</li><li><b>怎么设：</b>步长 5 分适合成绩较密集的数据；人数少或分数离散时可改为 10 分，避免档位过碎。</li></ul></section>
+  <section class="card" id="groups"><h2>指定条件均衡（硬约束）</h2><p>先圈定特殊群体，再限制每班最多分配多少人，系统按 ⌈总人数 ÷ 班级数⌉ 均摊。</p><ul><li><b>分数区间：</b>例如综合成绩 ≤ 60 的学生，每班最多安排相同上限。</li><li><b>名次范围：</b>例如年级前 40 名，适合保护尖子分布。</li><li><b>手选名单：</b>例如需要均摊的特殊支持对象、竞赛生或其他管理名单。</li></ul><div class="warn">这是硬约束。锁定学生、同班标签和多个条件组叠加后，可能没有可行方案；出现超限时应先减少冲突规则或检查名单。</div></section>
+  <section class="card" id="elite"><h2>设置重点班</h2><p>这是一种非平行分班配置。系统按所选重点班的容量，优先安排综合成绩排名靠前的学生，再对其余班级进行成绩均衡。</p><ul><li><b>启用：</b>学校已经明确需要设置重点班或实验班。</li><li><b>班级选择：</b>模板默认第 1 班，可在模板下方改为其他班。</li><li><b>规则优先级：</b>指定班级锁定优先；锁定学生占用重点班名额后，其余名额由高分学生补足。</li><li><b>结果评分：</b>成绩均衡度比较的是重点班之外的普通班，重点班会在结果卡片中单独标记。</li></ul><div class="warn">重点班会主动制造班级间成绩差异，不适用于要求“阳光平行分班”的场景。使用前应确认符合学校政策和当地招生、教育管理要求。</div></section>
+  <section class="card"><h2>一套可直接套用的配置</h2><table><thead><tr><th>场景</th><th>建议启用</th></tr></thead><tbody><tr><td>普通均衡分班</td><td>性别平衡 + 平均分 + 成绩均衡</td></tr><tr><td>优秀生均衡</td><td>平均分 + 优秀率 + 学科权重（重点科目 2）+ 档位分布；仍为平行分班，不设置重点班</td></tr><tr><td>基础差异较大的年级</td><td>平均分 + 及格率 + 方差均衡 + 后进生条件组</td></tr><tr><td>强调班内层次均衡</td><td>成绩均衡 + 学科方差 + 档位分布；必要时再加条件组</td></tr><tr><td>设置重点班</td><td>高分学生按重点班容量优先分配；普通班之间继续均衡</td></tr></tbody></table><div class="tip">每次只新增一类规则，再重新分班并查看结果页的“综合均衡度”和交叉验证。分数下降不一定代表方案变差，可能是新增规则让评价更加严格。</div></section>
+</main>
+</body>
+</html>
