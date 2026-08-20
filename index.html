@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>智能分班系统 · 阳光均衡分班工具</title>
+<title>智能分班系统</title>
 <script src="vendor/xlsx.full.min.js"></script>
 <style>
   :root{
@@ -227,8 +227,7 @@
 
     <div id="tab-file">
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" />
-      <div class="hint">使用 SheetJS 在浏览器本地解析，文件不会上传任何服务器。</div>
-      <div class="btnrow"><button class="btn" id="parseFileBtn">解析文件</button></div>
+            <div class="btnrow"><button class="btn" id="parseFileBtn">解析文件</button></div>
     </div>
 
     <div id="tab-paste" class="hidden">
@@ -256,7 +255,7 @@
     </div>
 
     <div id="tab-demo" class="hidden">
-      <p class="sub">一键生成 40 名学生的示例数据（含姓名、性别、三科成绩、班干部/特长生标签及一对双胞胎），便于立即体验分班。</p>
+      <p class="sub">一键生成 400 名学生的示例数据（含姓名、性别、三科成绩、三科总分、班干部/特长生标签及一对双胞胎），便于立即体验分班。</p>
       <div class="btnrow"><button class="btn" id="genDemoBtn">生成示例数据</button></div>
     </div>
 
@@ -412,7 +411,7 @@
 </main>
 
 <footer>
-  纯前端实现，所有计算在您的浏览器本地完成，数据不会上传。Excel 解析/导出依赖 SheetJS（需联网加载一次）。
+  纯前端实现，所有计算在您的浏览器本地完成，数据不会上传。
 </footer>
 
 <script>
@@ -2049,7 +2048,7 @@
     var surnames='赵钱孙李周吴郑王冯陈褚卫蒋沈韩杨朱秦尤许何吕施张孔曹严华金魏陶姜'.split('');
     var givens='伟芳娜敏静秀丽强磊军洋勇艳杰娟涛明超霞平刚桂英文辉'.split('');
     var rows=[];
-    for(var i=0;i<40;i++){
+    for(var i=0;i<400;i++){
       var name=surnames[Math.floor(Math.random()*surnames.length)]+givens[Math.floor(Math.random()*givens.length)]+(Math.random()<0.3?givens[Math.floor(Math.random()*givens.length)]:'');
       var g=Math.random()<0.5?'男':'女';
       // 后进生示例（用于演示「指定条件均衡」与「档位分布均衡」）：成绩 30~58
@@ -2059,13 +2058,13 @@
       var tag='';
       if(i===0) tag='班干部'; else if(i===1) tag='特长生';
       else if(i===20) tag='班干部'; else if(i===21) tag='特长生';
-      rows.push({姓名:name,学号:'S'+(1021+i),性别:g,语文:yu,数学:ma,英语:en,标签:tag,备注:''});
+      rows.push({姓名:name,学号:'S'+(1021+i),性别:g,语文:yu,数学:ma,英语:en,总分:yu+ma+en,标签:tag,备注:''});
     }
     // a twin pair
     rows[5].姓名='双胞胎甲'; rows[5].标签='双胞胎A';
     rows[6].姓名='双胞胎乙'; rows[6].标签='双胞胎A';
     rows[3].备注='4班';
-    var cols=[{key:'姓名',name:'姓名'},{key:'学号',name:'学号'},{key:'性别',name:'性别'},{key:'语文',name:'语文'},{key:'数学',name:'数学'},{key:'英语',name:'英语'},{key:'标签',name:'标签'},{key:'备注',name:'备注'}];
+    var cols=[{key:'姓名',name:'姓名'},{key:'学号',name:'学号'},{key:'性别',name:'性别'},{key:'语文',name:'语文'},{key:'数学',name:'数学'},{key:'英语',name:'英语'},{key:'总分',name:'总分'},{key:'标签',name:'标签'},{key:'备注',name:'备注'}];
     ingest(cols, rows);
     // auto switch to paste tab text for reference
   }
