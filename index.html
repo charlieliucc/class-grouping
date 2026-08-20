@@ -59,6 +59,17 @@
   .classcard .cb{max-height:300px;overflow:auto;padding:6px 8px}
   .stu{display:flex;justify-content:space-between;align-items:center;padding:4px 4px;border-bottom:1px dashed #eef0f4;font-size:13px}
   .stu:last-child{border-bottom:none}
+  .stu{cursor:pointer;border-radius:7px}.stu:hover{background:#eef2ff}.stu:focus{outline:2px solid #a5b4fc;outline-offset:-2px}
+  .student-detail{margin:14px 0;border:1px solid #c7d2fe;border-radius:12px;background:#fafbff;padding:14px 16px}
+  .student-detail{position:fixed;right:24px;bottom:24px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;z-index:20;margin:0;background:#fff;box-shadow:0 12px 35px rgba(31,41,55,.2)}
+  .student-detail::after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:1px solid #c7d2fe;border-bottom:1px solid #c7d2fe;transform:rotate(45deg)}
+  .public-summary{margin:12px 0 16px;border:1px solid #bfdbfe;border-radius:14px;background:linear-gradient(135deg,#f8fbff,#eff6ff);padding:15px 16px}
+  .public-summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.public-summary-head h3{margin:0;color:#1e3a8a;font-size:15px}.public-summary-head button{padding:6px 10px;font-size:12px}
+  .public-summary-text{white-space:pre-wrap;color:#334155;font-size:13px;line-height:1.75}
+  @media(max-width:620px){.student-detail{right:16px;bottom:16px}.student-detail::after{display:none}}
+  .student-detail h3{margin:0 0 8px;font-size:15px;color:#312e81}.student-detail .sd-meta{color:var(--muted);font-size:12px;margin-bottom:10px}
+  .score-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 12px}.score-detail div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px}.score-detail small{display:block;color:var(--muted);font-size:11px}.score-detail b{font-size:14px}
+  .student-detail .sd-actions{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.student-detail select{max-width:180px}.student-detail button{padding:8px 12px}
   .tag{font-size:11px;background:#fde68a;color:#92400e;border-radius:6px;padding:1px 6px;margin-left:4px}
   .metrics{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
   .metric{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbff}
@@ -69,6 +80,31 @@
   .badge.bad{background:#fee2e2;color:var(--bad)}
   .toggle{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
   .toggle input{width:18px;height:18px}
+  /* 第 3 步规则分组：让长表单具备清晰的阅读节奏 */
+  #settingCard{padding-top:20px}
+  #settingCard > .row:first-of-type{background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:4px}
+  #settingCard > .toggle{padding:10px 12px;margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+  #settingCard > .toggle:has(input:checked){border-color:#c7d2fe;background:#fafbff}
+  #settingCard > .toggle label{cursor:pointer}
+  #settingCard > .toggle.rule-group-start{margin-top:22px;border-top:2px solid #c7d2fe;border-radius:12px 12px 10px 10px}
+  #settingCard > .toggle.rule-group-start::before{content:attr(data-group-label);display:block;flex:0 0 100%;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--brand);margin:-3px 0 2px}
+  #settingCard > .toggle.rule-group-start{flex-wrap:wrap}
+  #settingCard > #scoreCfg{margin:8px 0 0;padding:12px 14px;border:1px solid #e0e7ff;border-radius:0 0 12px 12px;background:#fafbff}
+  #settingCard > .tagcfg{margin:6px 0 4px;padding:11px 12px;background:#fafbff}
+  #settingCard > #calcCfg,#settingCard > #subjWCfg,#settingCard > #varSubjW,#settingCard > #bandCfg,#settingCard > #bandSubjW,#settingCard > #groupsCfg,#settingCard > #lockCfg,#settingCard > #tagCfg{border-color:#e0e7ff}
+  #settingCard > hr{margin:18px 0 2px!important}
+  #settingCard > .btnrow:last-of-type{padding-top:18px;margin-top:20px;border-top:1px dashed var(--line)}
+  .rule-card{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.035)}
+  .rule-card-head{display:flex;align-items:center;gap:9px;padding:11px 14px;background:linear-gradient(135deg,#f8faff,#eef2ff);border-bottom:1px solid #e0e7ff;color:#312e81}
+  .rule-card-head .rc-dot{width:9px;height:9px;border-radius:50%;background:var(--brand);flex:none}
+  .rule-card-head b{font-size:14px}
+  .rule-card-head span{font-size:12px;color:var(--muted);font-weight:400}
+  .rule-card-body{padding:4px 12px 10px}
+  .rule-card-body>.toggle{margin:7px 0}
+  .rule-card-body>.row{margin:8px 0}
+  .rule-card-body>hr{margin:10px 0!important}
+  .rule-card-body>.tagcfg{margin:6px 0 8px}
+  .rule-card.basic-card .rule-card-body{padding:12px 14px}
   .hidden{display:none!important}
   .warnbox{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
   .okbox{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
@@ -265,7 +301,14 @@
     </div>
 
     <div class="row">
-      <div><label>班级数量</label><input type="number" id="classCount" value="4" min="1"></div>
+      <div><label>班级数量配置</label>
+        <select id="classCountMode">
+          <option value="count">按拟设置班级数量</option>
+          <option value="capacity">按每班最大人数</option>
+        </select>
+      </div>
+      <div id="classCountWrap"><label>拟设置班级数量</label><input type="number" id="classCount" value="4" min="1"></div>
+      <div id="maxClassSizeWrap" class="hidden"><label>每班最大人数</label><input type="number" id="maxClassSize" value="45" min="1"><div class="hint" id="classCountHint">导入学生后自动计算班级数量</div></div>
       <div>
         <label>分班模式</label>
         <select id="sizeMode">
@@ -285,8 +328,10 @@
     <div class="toggle"><input type="checkbox" id="optGender" checked><label style="margin:0">性别平衡：各班男女比例基本一致（差异≤1）</label></div>
     <div class="toggle"><input type="checkbox" id="optScore" checked><label style="margin:0">成绩均衡：按成绩分班，控制各班平均分差异</label></div>
     <div class="row" id="scoreCfg">
-      <div><label>均衡所用成绩列</label><select id="scoreCol" multiple size="3"></select>
-        <div class="hint">选择多科按总分/综合分分班；只选择一科即可按该核心科目分班。按住 Ctrl/Cmd 可多选。</div></div>
+      <div><label>成绩分班方式</label><select id="scoreMode"><option value="total">按总分列</option><option value="subjects">按所选科目综合分</option></select>
+        <select id="scoreCol" multiple size="3"></select>
+        <div class="hint" id="scoreModeHint">若表格含“总分/总成绩/合计”等列，优先按该列分班；没有总分列时可切换为按所选科目综合分。按住 Ctrl/Cmd 可多选。</div></div>
+      <div id="scoreMaxCfg" class="hidden"><label>所选科目满分</label><div id="scoreMaxList"></div><div class="hint">按科目综合分时，系统先将各科换算为百分制，再计算综合分。请填写每个所选科目的满分。</div></div>
       <div><label>允许的平均分最大差值</label><input type="number" id="scoreTh" value="3" step="0.5" min="0"></div>
       <div><label>方差极差容忍占比</label><input type="number" id="varTh" value="0.1" step="0.05" min="0"><div class="hint">「各班方差差 ÷ 总体方差」，开启学科方差均衡后超此比例即扣综合均衡度分。</div></div>
     </div>
@@ -354,25 +399,9 @@
     <div class="card-title"><span class="wz-badge">4</span><h2>分班结果</h2></div>
     <p class="sub">以下为系统计算得到的最优均衡方案。可重新分班或导出。</p>
     <div id="balanceMsg"></div>
-    <div id="gaugeWrap"></div>
     <div class="metrics" id="metrics"></div>
-    <div id="quantMetrics"></div>
     <div class="classgrid" id="classGrid"></div>
-    <details class="result-details">
-      <summary>查看详细核验与算法分析</summary>
-    <div class="panel" id="flowPanel">
-      <h3><span class="dot" style="background:#6366f1"></span>可视化流程 · 从导入到最优方案</h3>
-      <div id="flowViz"></div>
-    </div>
-    <div class="panel" id="chartPanel">
-      <h3><span class="dot" style="background:#0ea5e9"></span>各班量化对比（人数/性别堆叠 + 平均分）</h3>
-      <div id="chartViz"></div>
-    </div>
-    <div class="panel" id="crossPanel">
-      <h3><span class="dot" style="background:#10b981"></span>多维交叉验证（人数 / 成绩 / 性别）</h3>
-      <div id="crossViz"></div>
-    </div>
-    </details>
+    <div id="studentDetail" class="student-detail hidden"></div>
     <div class="btnrow">
       <button class="btn ghost" id="exportExcelBtn">导出 Excel</button>
       <button class="btn gray" id="exportCsvBtn">导出 CSV</button>
@@ -396,6 +425,7 @@
   var students = [];       // parsed students
   var activePreset = 'ordinary';
   var lastResult = null;
+  var lastRenderContext = null;
 
   function $(id){return document.getElementById(id);}
   function show(el){el.classList.remove('hidden');}
@@ -487,7 +517,7 @@
   }
   
   function autoDetectRoles(){
-    roles = {name:null, gender:null, sid:null, reqClass:null, scores:[], tag:null};
+    roles = {name:null, gender:null, sid:null, reqClass:null, scores:[], totalScore:null, tag:null};
     columns.forEach(function(c){
       var n = (c.name||'').toLowerCase();
       var cn = c.name||'';
@@ -495,6 +525,7 @@
       else if(/性别|sex|gender/.test(n) && !roles.gender){ roles.gender=c.key; }
       else if(/学号|考号|学籍|编号|sid/i.test(cn) && !roles.sid){ roles.sid=c.key; }
       else if(/指定|分配班|目标班|备注|remark|锁定班/.test(cn) && !roles.reqClass){ roles.reqClass=c.key; }
+      else if(/总分|总成绩|总得分|合计分|合计成绩|综合分|总评|total|overall|sum/i.test(cn) && !roles.totalScore){ roles.totalScore=c.key; roles.scores.push(c.key); }
       else if(/标签|类别|类型|分组|特长|干部|双胞胎/.test(cn) && !roles.tag){ roles.tag=c.key; }
       else if(isNumericCol(c.key)){ roles.scores.push(c.key); }
     });
@@ -505,10 +536,10 @@
   function renderMap(){
     var g = $('mapGrid'); g.innerHTML='';
     var opts = {
-      name:'姓名', gender:'性别', sid:'学号/考号', reqClass:'指定班级', score:'成绩', tag:'标签', ignore:'忽略'
+      name:'姓名', gender:'性别', sid:'学号/考号', reqClass:'指定班级', totalScore:'总分', score:'单科成绩', tag:'标签', ignore:'忽略'
     };
     columns.forEach(function(c){
-      var cur = roles.name===c.key?'name':roles.gender===c.key?'gender':roles.sid===c.key?'sid':roles.reqClass===c.key?'reqClass':roles.tag===c.key?'tag':roles.scores.indexOf(c.key)>=0?'score':'ignore';
+      var cur = roles.name===c.key?'name':roles.gender===c.key?'gender':roles.sid===c.key?'sid':roles.reqClass===c.key?'reqClass':roles.totalScore===c.key?'totalScore':roles.tag===c.key?'tag':roles.scores.indexOf(c.key)>=0?'score':'ignore';
       var sel = '<select data-col="'+esc(c.key)+'">'+Object.keys(opts).map(function(k){
         return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+opts[k]+'</option>';
       }).join('')+'</select>';
@@ -524,6 +555,7 @@
         else if(val==='gender'){roles.gender=col;}
         else if(val==='sid'){roles.sid=col;}
         else if(val==='reqClass'){roles.reqClass=col;}
+        else if(val==='totalScore'){roles.totalScore=col; if(roles.scores.indexOf(col)<0) roles.scores.push(col);}
         else if(val==='tag'){roles.tag=col;}
         else if(val==='score'){ if(roles.scores.indexOf(col)<0) roles.scores.push(col); }
         else if(val==='ignore'){
@@ -531,13 +563,14 @@
           if(roles.gender===col)roles.gender=null;
           if(roles.sid===col)roles.sid=null;
           if(roles.reqClass===col)roles.reqClass=null;
+          if(roles.totalScore===col)roles.totalScore=null;
           if(roles.tag===col)roles.tag=null;
           roles.scores = roles.scores.filter(function(x){return x!==col;});
         }
-        ['name','gender','sid','reqClass','tag'].forEach(function(rk){
+        ['name','gender','sid','reqClass','totalScore','tag'].forEach(function(rk){
           if(val===rk){ if(rk!=='name'&&roles.name===col)roles.name=null; if(rk!=='gender'&&roles.gender===col)roles.gender=null; if(rk!=='sid'&&roles.sid===col)roles.sid=null; if(rk!=='reqClass'&&roles.reqClass===col)roles.reqClass=null; if(rk!=='tag'&&roles.tag===col)roles.tag=null; }
         });
-        if(val==='score'){ roles.name=roles.name===col?null:roles.name; roles.gender=roles.gender===col?null:roles.gender; roles.sid=roles.sid===col?null:roles.sid; roles.reqClass=roles.reqClass===col?null:roles.reqClass; roles.tag=roles.tag===col?null:roles.tag; }
+        if(val==='score'){ roles.name=roles.name===col?null:roles.name; roles.gender=roles.gender===col?null:roles.gender; roles.sid=roles.sid===col?null:roles.sid; roles.reqClass=roles.reqClass===col?null:roles.reqClass; roles.totalScore=roles.totalScore===col?null:roles.totalScore; roles.tag=roles.tag===col?null:roles.tag; }
         renderMapLight();
       });
     });
@@ -555,6 +588,47 @@
     if(/^男|m|male|1|男生|♂/i.test(s)) return '男';
     if(/^女|f|female|0|女生|♀/i.test(s)) return '女';
     return '';
+  }
+  function totalScoreCols(){
+    var explicit=roles.totalScore?[roles.totalScore]:[];
+    return explicit.concat(roles.scores.filter(function(k){
+      return /总分|总成绩|总得分|合计分|合计成绩|综合分|总评|total|overall|sum/i.test(String(k));
+    })).filter(function(k,i,a){return a.indexOf(k)===i;});
+  }
+  function subjectScoreCols(){
+    var totals=totalScoreCols();
+    return roles.scores.filter(function(k){return totals.indexOf(k)<0;});
+  }
+  function refreshScoreMode(){
+    var totals=totalScoreCols(), mode=$('scoreMode');
+    if(!totals.length){ mode.value='subjects'; mode.disabled=true; }
+    else { mode.disabled=false; if(mode.value!=='subjects') mode.value='total'; }
+    var useTotal=mode.value==='total' && totals.length;
+    Array.from($('scoreCol').options).forEach(function(o){ o.selected=useTotal?totals.indexOf(o.value)>=0:true; });
+    $('scoreModeHint').textContent=useTotal
+      ? '当前按“'+totals.join('、')+'”分班；若要按多科成绩综合，请切换为“按所选科目综合分”。'
+      : '当前按所选成绩列的综合分分班；按住 Ctrl/Cmd 可多选。';
+    updateScoreMaxVisibility();
+  }
+  function updateScoreMaxVisibility(){
+    var el=$('scoreMaxCfg'); if(!el) return;
+    var subjectMode=$('scoreMode').value==='subjects';
+    el.classList.toggle('hidden',!subjectMode);
+    if(subjectMode) renderScoreMaxes();
+  }
+  function renderScoreMaxes(){
+    var el=$('scoreMaxList'); if(!el) return;
+    var cols=Array.from($('scoreCol').selectedOptions).map(function(o){return o.value;});
+    el.innerHTML=cols.map(function(k){
+      return '<label style="display:inline-flex;align-items:center;margin:4px 10px 4px 0"><span class="pill">'+esc(k)+'</span><input class="score-max" data-subj="'+esc(k)+'" type="number" min="0.01" step="1" placeholder="如 100" style="width:82px;margin-left:6px"></label>';
+    }).join('') || '<span class="hint">请先选择科目。</span>';
+  }
+  function subjectMaxes(){
+    var out={}, missing=[];
+    document.querySelectorAll('#scoreMaxList .score-max').forEach(function(inp){
+      var v=parseFloat(inp.value); if(!isFinite(v)||v<=0) missing.push(inp.dataset.subj); else out[inp.dataset.subj]=v;
+    });
+    return {values:out,missing:missing};
   }
   function buildStudents(){
     if(!roles.name){ alert('请先指定「姓名」列。'); return; }
@@ -581,9 +655,10 @@
 
     // score column selector population
     var sc = $('scoreCol'); sc.innerHTML='';
-    roles.scores.forEach(function(k){
+    subjectScoreCols().forEach(function(k){
       var opt=document.createElement('option'); opt.value=k; opt.textContent=k; opt.selected=true; sc.appendChild(opt);
     });
+    refreshScoreMode();
 
     // tag config population
     var tagSet = {};
@@ -631,10 +706,14 @@
   }
 
   
-  function compositeScore(s, scoreCols, calc){
+  function compositeScore(s, scoreCols, calc, maxes){
     calc = calc||{modes:['avg']};
     var modes = calc.modes&&calc.modes.length? calc.modes : ['avg'];
-    var scores = scoreCols.map(function(k){ return s.scores[k]; }).filter(function(v){ return v!=null && !isNaN(v); });
+    var scores = scoreCols.map(function(k){
+      var v=s.scores[k];
+      if(v==null || isNaN(v)) return null;
+      return maxes && maxes[k] ? v/maxes[k]*100 : v;
+    }).filter(function(v){ return v!=null && !isNaN(v); });
     if(!scores.length) return NaN;
     var vals = [];
     // 优秀率/及格率/等级率属于“班级层指标”，不再在单个学生的多门学科间计算。
@@ -661,7 +740,7 @@
   }
   function renderSubjW(){
     var el=$('subjWCfg'); if(!el) return;
-    var cols=roles.scores.slice();
+    var cols=subjectScoreCols();
     if(!cols.length){ el.innerHTML='<div class="hint">未检测到成绩列，无法设置学科权重。</div>'; return; }
     var html='<div style="font-size:13px;color:var(--muted)">为每个学科设置均分优先级权重（默认 1；重点科目设高权重，如数学 3，则数学均分优先拉齐）：</div>';
     cols.forEach(function(k){
@@ -673,7 +752,7 @@
   function activeSubjCols(){
     var sel=$('scoreCol');
     if(sel && sel.selectedOptions && sel.selectedOptions.length) return Array.from(sel.selectedOptions).map(function(o){return o.value;});
-    return roles.scores.slice();
+    return subjectScoreCols();
   }
   function renderBandW(){
     var el=$('bandSubjW'); if(!el) return;
@@ -721,9 +800,11 @@
     updateSubjWeightVisibility();
   }
   function renderEliteClassSelect(){
-    var sel=$('eliteClassSel'), current=parseInt(sel.value,10)||1, N=parseInt($('classCount').value,10)||1;
+    var sel=$('eliteClassSel'), current=parseInt(sel.value,10)||1;
+    var cfg=typeof getConfiguredClassCount==='function'?getConfiguredClassCount():null;
+    var N=cfg&&!cfg.error?cfg.N:(parseInt($('classCount').value,10)||1);
     sel.innerHTML='';
-    for(var i=1;i<=N;i++){var o=document.createElement('option');o.value=i;o.textContent='第 '+i+' 班';sel.appendChild(o);}
+    for(var i=1;i<=N;i++){var o=document.createElement('option');o.value=i;o.textContent=i+'班';sel.appendChild(o);}
     sel.value=String(Math.min(current,N));
   }
   function applyScenePreset(name){
@@ -843,7 +924,7 @@
   function validateAssignmentSettings(settings,caps,N){
     var issues=[],lockedByClass=[];for(var i=0;i<N;i++)lockedByClass.push([]);
     students.forEach(function(s){if(s.reqClass!=null&&s.reqClass>=1&&s.reqClass<=N)lockedByClass[s.reqClass-1].push(s);});
-    lockedByClass.forEach(function(a,i){if(a.length>caps[i])issues.push('第'+(i+1)+'班锁定 '+a.length+' 人，超过容量 '+caps[i]);});
+    lockedByClass.forEach(function(a,i){if(a.length>caps[i])issues.push((i+1)+'班锁定 '+a.length+' 人，超过容量 '+caps[i]);});
     (settings.sameUnits||[]).forEach(function(ids){
       var members=ids.map(function(id){return students.find(function(s){return s.id===id;});}).filter(Boolean);
       if(ids.length>Math.max.apply(null,caps))issues.push('同班组「'+members.map(function(s){return s.name;}).join('、')+'」共 '+ids.length+' 人，超过单班最大容量');
@@ -856,7 +937,7 @@
       }
     });
     if(settings.tagModes)Object.keys(settings.tagModes).forEach(function(label){if(settings.tagModes[label]==='different'){var n=students.filter(function(s){return s.tags.indexOf(label)>=0;}).length;if(n>N)issues.push('标签「'+label+'」要求不同班，但 '+n+' 人超过 '+N+' 个班');}});
-    (settings.groups||[]).forEach(function(g){for(var c=0;c<N;c++){var n=lockedByClass[c].filter(function(s){return g.idSet?g.idSet.has(s.id):g.ids.indexOf(s.id)>=0;}).length;if(n>g.cap)issues.push('条件组「'+g.label+'」在第'+(c+1)+'班已锁定 '+n+' 人，超过上限 '+g.cap);}});
+    (settings.groups||[]).forEach(function(g){for(var c=0;c<N;c++){var n=lockedByClass[c].filter(function(s){return g.idSet?g.idSet.has(s.id):g.ids.indexOf(s.id)>=0;}).length;if(n>g.cap)issues.push('条件组「'+g.label+'」在'+(c+1)+'班已锁定 '+n+' 人，超过上限 '+g.cap);}});
     return issues;
   }
   function addGroupRow(){
@@ -886,7 +967,7 @@
     var sel=$('lockClassSel'); if(!sel) return;
     var N=parseInt($('classCount').value,10)||4;
     sel.innerHTML='';
-    for(var i=1;i<=N;i++){ var o=document.createElement('option'); o.value=i; o.textContent='第'+i+'班'; sel.appendChild(o); }
+    for(var i=1;i<=N;i++){ var o=document.createElement('option'); o.value=i; o.textContent=i+'班'; sel.appendChild(o); }
     var el=$('lockList'); if(!el) return;
     var locked=students.filter(function(s){return s.reqClass!=null;});
     if(!locked.length){ el.innerHTML='<div class="hint">暂无锁定学生。可在导入表的「备注/指定班级」列写班号（如「3班」）自动锁定，或在下方搜索姓名/学号/考号锁定。</div>'; return; }
@@ -1234,15 +1315,47 @@
 
 
   
+  function getConfiguredClassCount(){
+    if($('classCountMode').value==='capacity'){
+      var maxSize=parseInt($('maxClassSize').value,10);
+      if(isNaN(maxSize)||maxSize<1){ return {error:'请输入有效的每班最大人数。'}; }
+      var total=students.length||0;
+      return {N:Math.max(1,Math.ceil(total/maxSize)),maxSize:maxSize};
+    }
+    var count=parseInt($('classCount').value,10);
+    if(isNaN(count)||count<1){ return {error:'请输入有效的班级数量。'}; }
+    return {N:count};
+  }
+
+  function updateClassCountHint(){
+    var hint=$('classCountHint');
+    if(!hint) return;
+    if($('classCountMode').value==='capacity'){
+      var maxSize=parseInt($('maxClassSize').value,10), total=students.length||0;
+      hint.textContent=(!isNaN(maxSize)&&maxSize>0)?'当前 '+total+' 名学生，将分为 '+Math.max(1,Math.ceil(total/maxSize))+' 个班。':'请输入每班最大人数';
+    }
+  }
+
   async function runAssignment(){
-    var N=parseInt($('classCount').value,10);
+    var classConfig=getConfiguredClassCount();
+    if(classConfig.error){ alert(classConfig.error); return; }
+    var N=classConfig.N;
     if(isNaN(N)||N<1){ alert('请输入有效的班级数量。'); return; }
     var mode=$('sizeMode').value;
     var custom = mode==='custom'? $('customSizes').value : '';
     var caps = computeCapacities(students.length, N, mode, custom);
     var scoreCols = Array.from($('scoreCol').selectedOptions).map(function(o){return o.value;});
+    if($('scoreMode').value==='total'){
+      var totals=totalScoreCols();
+      if(totals.length) scoreCols=totals;
+    }
     var calc = { modes: calcModes(), excell: parseFloat($('calcExcell').value)||90, pass: parseFloat($('calcPass').value)||60, grade: parseFloat($('calcGrade').value)||85 };
     var weights = subjectWeights();
+    var maxInfo = $('scoreMode').value==='subjects' ? subjectMaxes() : {values:{},missing:[]};
+    if(maxInfo.missing.length){
+      alert('按所选科目综合分时，请填写这些科目的满分：'+maxInfo.missing.join('、'));
+      return;
+    }
     var settings={
       balanceGender:$('optGender').checked,
       balanceScore:$('optScore').checked,
@@ -1252,6 +1365,7 @@
       calc: calc,
       subjW: $('optSubjW').checked,
       weights: $('optSubjW').checked? weights : null,
+      scoreMaxes: maxInfo.values,
       varScore: $('optVarScore').checked,
       varTh: parseFloat($('varTh').value)||0,
       varWeights: $('optVarScore').checked? varWeights() : null,
@@ -1272,11 +1386,11 @@
       $('tagCfg').querySelectorAll('select[data-tag]').forEach(function(s){ settings.tagModes[s.dataset.tag]=s.value; });
     }
     settings.sameUnits=buildSameUnits(settings.tagModes);
-    var activeScores=scoreCols.length?scoreCols:roles.scores;
+    var activeScores=scoreCols.length?scoreCols:($('scoreMode').value==='subjects'?subjectScoreCols():roles.scores);
     students.forEach(function(s){
       var vals=activeScores.map(function(k){return num(s.scores[k]);}).filter(function(v){return !isNaN(v);});
       s._baseScore=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:NaN;
-      s._score=compositeScore(s,activeScores,calc); s._scoreMissing=isNaN(s._score);
+      s._score=compositeScore(s,activeScores,calc,settings.scoreMaxes); s._scoreMissing=isNaN(s._score);
     });
     var knownScores=students.filter(function(s){return !s._scoreMissing;}).map(function(s){return s._score;});
     if(settings.balanceScore&&!knownScores.length){alert('已启用成绩均衡，但所选成绩列没有有效数字。请返回字段映射检查成绩列，或关闭成绩均衡。');return;}
@@ -1305,7 +1419,7 @@
     if(settings.avoidSameName) ruleParts.push('同名');
     if(settings.tagModes) ruleParts.push('标签');
     if(settings.groups) ruleParts.push('条件组×'+settings.groups.length);
-    if(settings.elite) ruleParts.push('第'+(settings.eliteClass+1)+'班为重点班');
+    if(settings.elite) ruleParts.push((settings.eliteClass+1)+'班为重点班');
     var rulesText=ruleParts.length?ruleParts.join('·')+'均衡':'无约束';
     var lockedCount=students.filter(function(s){return s.reqClass!=null;}).length;
     if(lockedCount) rulesText+='（锁定'+lockedCount+'人）';
@@ -1629,7 +1743,7 @@
         svg+='<circle cx="'+(x+bw/2)+'" cy="'+ay+'" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>';
       }
       svg+='<text x="'+(x+bw/2)+'" y="'+(padT+plotH-hFull-6)+'" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">'+total+'</text>';
-      svg+='<text x="'+(x+bw/2)+'" y="'+(H-padB+18)+'" font-size="11" fill="#475569" text-anchor="middle">第'+(ci+1)+'班</text>';
+      svg+='<text x="'+(x+bw/2)+'" y="'+(H-padB+18)+'" font-size="11" fill="#475569" text-anchor="middle">'+(ci+1)+'班</text>';
     });
     svg+='<rect x="'+padL+'" y="6" width="10" height="10" fill="#3b82f6"/><text x="'+(padL+14)+'" y="15" font-size="10" fill="#475569">男</text>';
     svg+='<rect x="'+(padL+44)+'" y="6" width="10" height="10" fill="#ec4899"/><text x="'+(padL+58)+'" y="15" font-size="10" fill="#475569">女</text>';
@@ -1664,7 +1778,7 @@
       var okGirl=!settings.balanceGender || Math.abs(girls-idealGirls)<=1;
       var okAvg=!settings.balanceScore || (settings.elite&&ci===settings.eliteClass) || (avg!=null && Math.abs(avg-grandAvg)<=th/2);
       var rowOk=okSize&&okBoy&&okGirl&&okAvg;
-      html+='<tr><td class="dim">第'+(ci+1)+'班'+(settings.elite&&ci===settings.eliteClass?'（重点班）':'')+'</td>';
+      html+='<tr><td class="dim">'+(ci+1)+'班'+(settings.elite&&ci===settings.eliteClass?'（重点班）':'')+'</td>';
       html+='<td><span class="'+(okSize?'vcell-ok':'vcell-bad')+'">'+cl.length+(okSize?' ✓':' ✗')+'</span></td>';
       html+='<td><span class="'+(okBoy?'vcell-ok':'vcell-bad')+'">'+boys+(okBoy?' ✓':' ✗')+'</span></td>';
       html+='<td><span class="'+(okGirl?'vcell-ok':'vcell-bad')+'">'+girls+(okGirl?' ✓':' ✗')+'</span></td>';
@@ -1675,7 +1789,7 @@
     html+='</tbody></table>';
     if(a.groupsStats && a.groupsStats.length){
       html+='<div style="margin:10px 0 4px;font-size:13px"><b>指定条件均衡（硬约束，每班上限 ⌈总数÷班数⌉）：</b></div>';
-      html+='<table class="vmat"><thead><tr><th>条件组</th>'+classes.map(function(_,i){return '<th>第'+(i+1)+'班</th>';}).join('')+'<th>上限</th><th>判定</th></tr></thead><tbody>';
+      html+='<table class="vmat"><thead><tr><th>条件组</th>'+classes.map(function(_,i){return '<th>'+(i+1)+'班</th>';}).join('')+'<th>上限</th><th>判定</th></tr></thead><tbody>';
       a.groupsStats.forEach(function(g){
         html+='<tr><td class="dim">'+esc(g.label)+'（'+g.total+'人）</td>';
         g.counts.forEach(function(n){ html+='<td>'+(n>g.cap?'<span class="vcell-bad">'+n+' ✗</span>':'<span class="vcell-ok">'+n+'</span>')+'</td>'; });
@@ -1695,15 +1809,86 @@
   }
 
   
+  function renderPublicSummary(classes,N,settings,scoreCols,a){
+    var box=$('publicSummary'); if(!box) return;
+    var rules=[];
+    if(settings.balanceGender) rules.push('尽量让各班男女生人数接近');
+    if(settings.balanceScore) rules.push('尽量让各班整体成绩接近');
+    if(settings.calc&&settings.calc.modes&&settings.calc.modes.length) rules.push('参考'+settings.calc.modes.map(function(m){return {avg:'平均分',excellent:'优秀率',pass:'及格率',grade:'等级率',median:'中位分'}[m]||m;}).join('、'));
+    if(settings.subjW) rules.push('同时关注各科成绩');
+    if(settings.varScore) rules.push('尽量减少班内成绩差距过大的情况');
+    if(settings.band) rules.push('把不同分数段的学生尽量分散到各班');
+    if(settings.groups&&settings.groups.length) rules.push('按设置的特殊条件组进行均衡');
+    if(settings.avoidSameName) rules.push('尽量避免同名学生在同一班');
+    if(settings.elite) rules.push((settings.eliteClass+1)+'班按重点班规则优先安排高分学生');
+    if(a.lockedTotal) rules.push('保留已指定班级的学生安排');
+    var classLines=classes.map(function(cl,i){
+      var vals=cl.filter(function(s){return !s._scoreMissing&&isFinite(s._score);}).map(function(s){return s._score;});
+      var boys=cl.filter(function(s){return s.gender==='男';}).length, girls=cl.filter(function(s){return s.gender==='女';}).length;
+      var avg=vals.length?vals.reduce(function(x,v){return x+v;},0)/vals.length:null;
+      var max=vals.length?Math.max.apply(null,vals):null, min=vals.length?Math.min.apply(null,vals):null;
+      return (i+1)+'班：'+cl.length+'人，男'+boys+'/女'+girls+(avg!=null?'，平均分'+avg.toFixed(1)+'，最高分'+max.toFixed(1)+'，最低分'+min.toFixed(1):'');
+    }).join('\n');
+    var avgText=a.compAvgRange!=null?'各班综合平均分最大差距约 '+a.compAvgRange.toFixed(1)+' 分':'各班成绩已按可识别数据进行平衡';
+    var subjectText=a.subjectStats&&a.subjectStats.length?'各科平均分差距：'+a.subjectStats.map(function(x){return x.subject+' '+x.avgRange.toFixed(1)+'分';}).join('、'):'未单独统计学科差距';
+    var detailText='班级明细：\n'+classLines+'\n\n整体数据：'+avgText+'；男生总数'+(a.gDiff&&a.gDiff['男']!=null?'，男生各班人数极差'+a.gDiff['男']+'人':'')+(a.gDiff&&a.gDiff['女']!=null?'，女生各班人数极差'+a.gDiff['女']+'人':'')+'；'+subjectText+'。\n\n';
+    if(a.lockedTotal) detailText+='锁定安排：'+a.lockedTotal+'名学生按指定班级保留。\n';
+    if(a.nameConflicts!=null) detailText+='同名情况：'+a.nameConflicts+'项同名冲突。\n';
+    if(a.overflow!=null) detailText+='容量情况：'+(a.overflow?'有 '+a.overflow+' 人超过容量':'未发现班级容量超限')+'。';
+    var text='本次分班共 '+students.length+' 名学生，安排为 '+N+' 个班。\n\n';
+    text+='分班流程：先读取并整理学生资料，再根据班级数量和已选规则进行多轮尝试，最后选出整体较均衡的一组结果。\n\n';
+    text+='本次主要考虑：'+(rules.length?rules.join('；')+'。':'按默认的班级人数和成绩均衡规则安排。')+'\n\n';
+    text+='结果数据：\n'+detailText;
+    box.innerHTML='<div class="public-summary-head"><h3>分班说明摘要（可转发）</h3><button type="button" class="btn ghost" id="copyPublicSummary">复制摘要</button></div><div class="public-summary-text" id="publicSummaryText">'+esc(text)+'</div>';
+    show(box);
+    $('copyPublicSummary').addEventListener('click',function(){
+      var btn=this;
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制摘要';},1500);}); }
+      else { var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='已复制';setTimeout(function(){btn.textContent='复制摘要';},1500); }
+    });
+  }
+
+  function showStudentDetail(studentId,classIndex,anchorRow){
+    var s=students.filter(function(x){return x.id===studentId;})[0], box=$('studentDetail');
+    if(!s||!box||!lastRenderContext) return;
+    var ctx=lastRenderContext;
+    var scores=(roles.scores||[]).slice();
+    (ctx.scoreCols||[]).forEach(function(k){if(scores.indexOf(k)<0)scores.push(k);});
+    var scoreHtml=scores.map(function(k){var v=s.scores[k];return '<div><small>'+esc(k)+'</small><b>'+(v!=null&&!isNaN(v)?Number(v).toFixed(1):'—')+'</b></div>';}).join('');
+    var options=''; for(var i=0;i<ctx.N;i++) options+='<option value="'+i+'"'+(i===classIndex?' selected':'')+'>'+(i+1)+'班</option>';
+    box.innerHTML='<h3>学生详情 · '+esc(s.name)+'</h3><div class="sd-meta">当前 '+(classIndex+1)+'班 · '+(s.gender||'性别未知')+(s.sid?' · 学号 '+esc(String(s.sid)):'')+'</div>'
+      +'<div class="score-detail">'+scoreHtml+(s._scoreMissing?'<div><small>综合分</small><b>缺成绩</b></div>':'<div><small>综合分</small><b>'+Number(s._score).toFixed(1)+'</b></div>')+'</div>'
+      +(s.tags&&s.tags.length?'<div class="sd-meta">标签：'+s.tags.map(esc).join('、')+'</div>':'')
+      +'<div class="sd-actions"><label style="margin:0">调整到<select id="studentMoveClass">'+options+'</select></label><button type="button" class="btn" id="studentMoveBtn">确认调整</button><button type="button" class="btn gray" id="studentCloseBtn">关闭</button></div>';
+    show(box);
+    if(anchorRow){
+      var rect=anchorRow.getBoundingClientRect(), gap=10;
+      var left=Math.max(12,Math.min(rect.left,window.innerWidth-box.offsetWidth-12));
+      var top=rect.top-box.offsetHeight-gap;
+      if(top<12) top=Math.min(window.innerHeight-box.offsetHeight-12,rect.bottom+gap);
+      box.style.left=left+'px'; box.style.right='auto'; box.style.top=Math.max(12,top)+'px'; box.style.bottom='auto';
+    }
+    $('studentMoveBtn').addEventListener('click',function(){
+      var to=parseInt($('studentMoveClass').value,10), from=classIndex;
+      if(to===from){ hide(box); return; }
+      if(ctx.caps[to]!=null && lastResult.classes[to].length>=ctx.caps[to]){ alert('目标班级已达到容量上限。'); return; }
+      var source=lastResult.classes[from], target=lastResult.classes[to], pos=source.indexOf(s);
+      if(pos<0) return;
+      source.splice(pos,1); target.push(s);
+      renderResult(lastResult,ctx.N,ctx.settings,ctx.scoreCols,ctx.caps,ctx.opts);
+      showStudentDetail(studentId,to,null);
+    });
+    $('studentCloseBtn').addEventListener('click',function(){hide(box);});
+  }
+
   function renderResult(res, N, settings, scoreCols, caps, opts){
     opts=opts||{};
+    lastRenderContext={N:N,settings:settings,scoreCols:scoreCols,caps:caps,opts:opts};
     var classes=res.classes;
     var th=parseFloat($('scoreTh').value)||0;
     var a=computeAnalytics(res, N, settings, scoreCols, caps, th);
     var bs=computeBalanceScore(a, settings, th);
     var total=students.length;
-
-    renderGauge(bs, $('gaugeWrap'));
 
     var m=$('metrics'); m.innerHTML='';
     function metric(k,v,sub){ var d=document.createElement('div'); d.className='metric'; d.innerHTML='<div class="k">'+k+'</div><div class="v">'+v+'</div>'+(sub?'<div class="k">'+sub+'</div>':''); m.appendChild(d); }
@@ -1712,9 +1897,7 @@
     metric('综合均衡度', bs.score+'<small>/100</small>', scoreLabel(bs.score));
     metric('人数均衡', Math.max.apply(null,a.sizes)+' / '+Math.min.apply(null,a.sizes), '差异 '+a.sizeDiff);
     metric('性别分布', '男'+bg.boys+' 女'+bg.girls, settings.balanceGender?'已启用平衡':'未启用');
-    if(settings.elite) metric('重点班', '第'+(settings.eliteClass+1)+'班', '按容量优先安排综合成绩靠前学生');
-    metric('优化轮次', opts.rounds||'-', '随机重启取最优');
-    metric('复现信息', String(opts.seed!=null?opts.seed:'-'), opts.algorithm||'算法版本未记录');
+    if(settings.elite) metric('重点班', (settings.eliteClass+1)+'班', '按容量优先安排综合成绩靠前学生');
 
     var groupsOk=(!a.groupsStats||!a.groupsStats.length)||a.groupsStats.every(function(g){return g.ok;});
     var bandOk=!settings.band||!Object.keys(a.bandImb||{}).length||Object.keys(a.bandImb).every(function(s){return a.bandImb[s]<=1;});
@@ -1736,7 +1919,7 @@
       var boys=cl.filter(function(s){return s.gender==='男';}).length;
       var girls=cl.length-boys;
       var avg=a.compAvg[ci];
-      return '第'+(ci+1)+'班：'+cl.length+' 人（男 '+boys+' / 女 '+girls+'）'+(avg!=null?('，平均分 '+avg.toFixed(1)):'');
+      return (ci+1)+'班：'+cl.length+' 人（男 '+boys+' / 女 '+girls+'）'+(avg!=null?('，平均分 '+avg.toFixed(1)):'');
     });
     var subjRange='';
     if(a.subjectStats.length){
@@ -1771,7 +1954,7 @@
       if(a.nameConflicts>0)lines.push('有 '+a.nameConflicts+' 名同名学生被分到同班');
       if(a.overflow>0)lines.push('个别班级人数超过设定容量 '+a.overflow+' 人');
       if(!groupsOk)lines.push('部分指定的特殊条件群体（如后进生/特长生）在各班分配还不够均匀');
-      if(!bandOk)lines.push('个别分数档位的学生在班级间分布还不够均匀'+(bandLine?('（'+bandLine+'）'):''));
+      if(!bandOk)lines.push('部分分数段分布略有差异'+(bandLine?('（'+bandLine+'）'):'')+'，建议重点查看高分段和低分段');
       if(varianceNeedsReview)lines.push(varianceText+'（方差极差 '+a.compVarRange.toFixed(2)+'）。'+varianceAction);
       msg.innerHTML='<div class="result-summary">'
         +'<div class="summary-main warn"><div class="summary-title">分班完成 · 需人工复核</div>'
@@ -1782,11 +1965,6 @@
         +'<div class="issue" style="margin-top:6px;color:var(--muted)">建议调整设置后重新分班，或人工微调少数学生。</div></div></div>';
     }
 
-    renderQuant(a, bs, settings, opts, $('quantMetrics'));
-    $('flowViz').innerHTML=renderFlowSVG({total:total, rulesText:opts.rulesText||'无约束', rounds:opts.rounds||0, bestCost:opts.bestCost!=null?opts.bestCost:0, score:bs.score, crossOk:rulesOk});
-    $('chartViz').innerHTML=renderChartSVG(res, N, a);
-    $('crossViz').innerHTML=renderCross(res, N, settings, a, caps, th);
-
     var grid=$('classGrid'); grid.innerHTML='';
     classes.forEach(function(cl,idx){
       var boys=cl.filter(function(s){return s.gender==='男';}).length;
@@ -1796,15 +1974,26 @@
       var avg=classScores.length?classScores.reduce(function(x,v){return x+v;},0)/classScores.length:null;
       var median=classScores.length?(classScores.length%2?classScores[(classScores.length-1)/2]:(classScores[classScores.length/2-1]+classScores[classScores.length/2])/2):null;
       var fmtStat=function(v){return v==null?'—':v.toFixed(1);};
-      var head='<div class="ch"><b>第 '+(idx+1)+' 班'+(settings.elite&&idx===settings.eliteClass?' · 重点班':'')+'</b><span>'+cl.length+'人 · 男'+boys+'/女'+girls+'</span></div>';
+      var head='<div class="ch"><b>'+(idx+1)+'班'+(settings.elite&&idx===settings.eliteClass?' · 重点班':'')+'</b><span>'+cl.length+'人 · 男'+boys+'/女'+girls+'</span></div>';
       var stats='<div class="classstats"><div class="cs-item"><span class="cs-k">最高分</span><span class="cs-v">'+fmtStat(classScores.length?classScores[classScores.length-1]:null)+'</span></div>'
         +'<div class="cs-item"><span class="cs-k">最低分</span><span class="cs-v">'+fmtStat(classScores.length?classScores[0]:null)+'</span></div>'
         +'<div class="cs-item"><span class="cs-k">中位数</span><span class="cs-v">'+fmtStat(median)+'</span></div>'
         +'<div class="cs-item"><span class="cs-k">平均分</span><span class="cs-v">'+fmtStat(avg)+'</span></div></div>';
+      var ordered=cl.slice().sort(function(a,b){
+        var as=(!a._scoreMissing&&isFinite(a._score))?a._score:null, bs=(!b._scoreMissing&&isFinite(b._score))?b._score:null;
+        if(as==null&&bs==null) return String(a.name||'').localeCompare(String(b.name||''),'zh-CN');
+        if(as==null) return 1; if(bs==null) return -1; return bs-as;
+      });
       var body='<div class="cb">';
-      cl.forEach(function(s){ body+='<div class="stu"><span>'+esc(s.name)+(s.tags.length?'<span class="tag">'+s.tags.map(esc).join('</span><span class="tag">')+'</span>':'')+'</span><span style="color:var(--muted)">'+(!s._scoreMissing&&isFinite(s._score)?s._score.toFixed(1):'缺成绩')+'</span></div>'; });
+      ordered.forEach(function(s){ body+='<div class="stu" tabindex="0" role="button" data-student-id="'+s.id+'" data-class-index="'+idx+'"><span>'+esc(s.name)+(s.tags.length?'<span class="tag">'+s.tags.map(esc).join('</span><span class="tag">')+'</span>':'')+'</span><span style="color:var(--muted)">'+(!s._scoreMissing&&isFinite(s._score)?s._score.toFixed(1):'缺成绩')+'</span></div>'; });
       body+='</div>';
       card.innerHTML=head+stats+body; grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('.stu').forEach(function(row){
+      var open=function(){ showStudentDetail(parseInt(row.dataset.studentId,10),parseInt(row.dataset.classIndex,10),row); };
+      row.addEventListener('click',open);
+      row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
     });
 
     window.__export={ classes:classes, N:N, scoreCols:scoreCols, audit:{算法版本:opts.algorithm||'BalancedClass 2.0',随机种子:opts.seed,优化轮次:opts.rounds,局部搜索次数:settings.refineSteps,规则:opts.rulesText,最优代价:opts.bestCost}, rows: students.map(function(s){ var o={姓名:s.name,性别:s.gender||''}; if(s.sid) o['学号']=s.sid; var ci=classes.findIndex(function(cl){return cl.indexOf(s)>=0;}); o['班级']= ci>=0?(ci+1):''; scoreCols.forEach(function(k){ o[k]= s.scores[k]!=null? s.scores[k]:''; }); o['综合分']= !s._scoreMissing&&isFinite(s._score)?s._score.toFixed(1):''; if(s.tags.length) o['标签']=s.tags.join(','); if(s.reqClass!=null) o['指定班级']=s.reqClass; return o; }) };
@@ -1845,7 +2034,7 @@
         return o;
       });
       var ws=XLSX.utils.json_to_sheet(rows);
-      XLSX.utils.book_append_sheet(wb, ws, '第'+(idx+1)+'班');
+      XLSX.utils.book_append_sheet(wb, ws, (idx+1)+'班');
     });
     XLSX.writeFile(wb,'分班结果.xlsx');
   }
@@ -1954,6 +2143,58 @@
 
   $('genDemoBtn').addEventListener('click',genDemo);
 
+  // 按用户理解的配置流程排列规则区块：基础配置 → 成绩规则 → 学科细化 → 特殊约束。
+  // 只调整 DOM 展示顺序，不改变控件 ID、规则计算或预设逻辑。
+  (function arrangeRuleSections(){
+    var card=$('settingCard');
+    if(!card) return;
+    var byId=function(id){ return $(id); };
+    var parentOf=function(id){ var el=byId(id); return el&&el.parentElement; };
+    var core=card.querySelector('.row');
+    var btnrows=card.querySelectorAll('.btnrow');
+    var runBtnrow=btnrows[btnrows.length-1];
+    var hr=card.querySelector('hr');
+    var nodes=[
+      card.querySelector('.card-title'), card.querySelector('.sub'), card.querySelector('.preset-box'),
+      core,
+      parentOf('optGender'), parentOf('optScore'), byId('scoreCfg'),
+      parentOf('optCalc'), byId('calcCfg'),
+      parentOf('optSubjW'), byId('subjWCfg'),
+      parentOf('optVarScore'), byId('varSubjW'),
+      parentOf('optBand'), byId('bandCfg'), byId('bandSubjW'),
+      hr,
+      parentOf('optGroups'), byId('groupsCfg'),
+      parentOf('optLock'), byId('lockCfg'),
+      parentOf('optSameName'), parentOf('optTags'), byId('tagCfg'),
+      byId('settingWarn'), runBtnrow, byId('runProgress')
+    ];
+    nodes.forEach(function(node){ if(node) card.appendChild(node); });
+    var makeCard=function(label,desc,items,extra){
+      var box=document.createElement('section'); box.className='rule-card '+(extra||'');
+      var head=document.createElement('div'); head.className='rule-card-head';
+      head.innerHTML='<span class="rc-dot"></span><b>'+label+'</b><span>'+desc+'</span>';
+      var body=document.createElement('div'); body.className='rule-card-body';
+      items.forEach(function(node){ if(node) body.appendChild(node); });
+      box.appendChild(head); box.appendChild(body); return box;
+    };
+    var title=card.querySelector('.card-title'), sub=card.querySelector('.sub'), preset=card.querySelector('.preset-box');
+    var basicCard=makeCard('基础配置','班级数量、人数方案与计算稳定性',[core],'basic-card');
+    var scoreCard=makeCard('成绩与性别均衡','先确定整体平衡目标，再细化成绩口径',[parentOf('optGender'),parentOf('optScore'),byId('scoreCfg'),hr]);
+    var calcCard=makeCard('成绩评价口径','选择学校实际使用的综合评价方式',[parentOf('optCalc'),byId('calcCfg')]);
+    var detailCard=makeCard('学科细化','控制单科权重、波动和档位分布',[parentOf('optSubjW'),byId('subjWCfg'),parentOf('optVarScore'),byId('varSubjW'),parentOf('optBand'),byId('bandCfg'),byId('bandSubjW')]);
+    var specialCard=makeCard('特殊约束','处理条件组、锁定学生、同名和标签',[parentOf('optGroups'),byId('groupsCfg'),parentOf('optLock'),byId('lockCfg'),parentOf('optSameName'),parentOf('optTags'),byId('tagCfg')]);
+    [title,sub,preset,basicCard,scoreCard,calcCard,detailCard,specialCard,byId('settingWarn'),runBtnrow,byId('runProgress')].forEach(function(node){ if(node) card.appendChild(node); });
+    [
+      ['optGender','基础均衡'],
+      ['optCalc','成绩评价口径'],
+      ['optSubjW','学科细化'],
+      ['optGroups','特殊约束']
+    ].forEach(function(item){
+      var section=parentOf(item[0]);
+      if(section){ section.classList.add('rule-group-start'); section.setAttribute('data-group-label',item[1]); }
+    });
+  }());
+
   $('buildStudentsBtn').addEventListener('click',buildStudents);
   $('backToImport').addEventListener('click',function(){ goStep(1, true); });
   $('backToMap').addEventListener('click',function(){ goStep(2, true); });
@@ -1973,6 +2214,19 @@
 
   $('sizeMode').addEventListener('change',function(){
     if(this.value==='custom') show($('customSizeWrap')); else hide($('customSizeWrap'));
+  });
+  $('classCountMode').addEventListener('change',function(){
+    var byCapacity=this.value==='capacity';
+    if(byCapacity){ hide($('classCountWrap')); show($('maxClassSizeWrap')); }
+    else { show($('classCountWrap')); hide($('maxClassSizeWrap')); }
+    updateClassCountHint();
+    var cfg=getConfiguredClassCount();
+    if(!cfg.error){ renderLockUI(); renderEliteClassSelect(); }
+  });
+  $('maxClassSize').addEventListener('input',function(){
+    updateClassCountHint();
+    var cfg=getConfiguredClassCount();
+    if(!cfg.error){ renderLockUI(); renderEliteClassSelect(); }
   });
   $('optTags').addEventListener('change',function(){
     if(this.checked) show($('tagCfg')); else hide($('tagCfg'));
@@ -1995,6 +2249,12 @@
     updateSubjWeightVisibility();
   });
   $('scoreCol').addEventListener('change',function(){
+    renderScoreMaxes();
+    renderBandW();
+    renderVarW();
+  });
+  $('scoreMode').addEventListener('change',function(){
+    refreshScoreMode();
     renderBandW();
     renderVarW();
   });
