@@ -12,10 +12,11 @@
   h2{font-size:18px;margin:0 0 8px} h3{font-size:15px;margin:18px 0 4px} p{margin:6px 0;color:#334155}.muted{color:var(--muted);font-size:13px}.tip{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--ok);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}.warn{background:#fff7ed;border:1px solid #fed7aa;color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}
   table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#f8fafc;white-space:nowrap}.pill{display:inline-block;background:var(--soft);color:#3730a3;border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.flow div{background:#fafbff;border:1px solid #c7d2fe;border-radius:10px;padding:9px;text-align:center;font-size:13px}.flow b{display:block;color:var(--brand)}
   ul{margin:6px 0 0;padding-left:22px}li{margin:3px 0}.anchor{scroll-margin-top:12px}@media(max-width:650px){.flow{grid-template-columns:1fr 1fr}table{font-size:12px}th,td{padding:7px}}
+  footer{max-width:980px;margin:10px auto 40px;padding:0 16px;color:var(--muted);font-size:12px}footer .links{margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><h1>规则帮助 · 什么时候启用哪些均衡规则</h1><p>先明确学校评价口径，再按数据质量和管理目标逐层增加约束。规则越多，越要关注是否存在不可同时满足的条件。</p><a class="back" href="index.html">← 返回分班系统</a></div></header>
+<header class="hero"><div class="wrap"><h1>规则帮助 · 什么时候启用哪些均衡规则</h1><a class="back" href="index.html">← 返回分班系统</a></div></header>
 <main>
   <section class="card"><h2>推荐操作顺序</h2><p>大多数班级分配建议从基础规则开始，只有在确有管理需求时再启用专项规则。</p><div class="flow"><div><b>1 · 先开</b>人数、性别</div><div><b>2 · 再开</b>成绩核算、成绩均衡</div><div><b>3 · 按需开</b>学科权重、方差、档位</div><div><b>4 · 最后开</b>条件组、锁定、标签</div></div><div class="tip">第一次使用建议先用“平均分 + 性别平衡”跑一版，确认字段和成绩范围正确后，再逐项增加规则并比较综合均衡度。</div></section>
   <section class="card" id="score"><h2>成绩核算方式：先统一“综合成绩”口径</h2><p>用于把多科成绩合成为分班比较依据。勾选的项目会按等权组合，适用于学校确实采用这些指标评价班级的情况。</p><table><thead><tr><th>核算项</th><th>适合什么时候启用</th><th>注意事项</th></tr></thead><tbody>
@@ -32,5 +33,12 @@
   <section class="card" id="elite"><h2>设置重点班</h2><p>这是一种非平行分班配置。系统按所选重点班的容量，优先安排综合成绩排名靠前的学生，再对其余班级进行成绩均衡。</p><ul><li><b>启用：</b>学校已经明确需要设置重点班或实验班。</li><li><b>班级选择：</b>模板默认第 1 班，可在模板下方改为其他班。</li><li><b>规则优先级：</b>指定班级锁定优先；锁定学生占用重点班名额后，其余名额由高分学生补足。</li><li><b>结果评分：</b>成绩均衡度比较的是重点班之外的普通班，重点班会在结果卡片中单独标记。</li></ul><div class="warn">重点班会主动制造班级间成绩差异，不适用于要求“阳光平行分班”的场景。使用前应确认符合学校政策和当地招生、教育管理要求。</div></section>
   <section class="card"><h2>一套可直接套用的配置</h2><table><thead><tr><th>场景</th><th>建议启用</th></tr></thead><tbody><tr><td>普通均衡分班</td><td>性别平衡 + 平均分 + 成绩均衡</td></tr><tr><td>优秀生均衡</td><td>平均分 + 优秀率 + 学科权重（重点科目 2）+ 档位分布；仍为平行分班，不设置重点班</td></tr><tr><td>基础差异较大的年级</td><td>平均分 + 及格率 + 方差均衡 + 后进生条件组</td></tr><tr><td>强调班内层次均衡</td><td>成绩均衡 + 学科方差 + 档位分布；必要时再加条件组</td></tr><tr><td>设置重点班</td><td>高分学生按重点班容量优先分配；普通班之间继续均衡</td></tr></tbody></table><div class="tip">每次只新增一类规则，再重新分班并查看结果页的“综合均衡度”和交叉验证。分数下降不一定代表方案变差，可能是新增规则让评价更加严格。</div></section>
 </main>
+<footer>
+  <div>纯前端实现，所有计算在您的浏览器本地完成，数据不会上传。</div>
+  <div class="links">
+    <span>© 版权所有 Charlie Liu V1.1-2026.08.20</span>
+    <a href="https://github.com/charlieliucc/class-grouping" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none">GitHub 仓库</a>
+  </div>
+</footer>
 </body>
 </html>
