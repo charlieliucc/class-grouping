@@ -201,11 +201,12 @@
   .result-summary .summary-main{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:14px 16px}
   .result-summary .summary-main.warn{border-color:#fed7aa;background:#fff7ed}
   .summary-title{font-size:16px;font-weight:700}.summary-score{font-size:30px;font-weight:800;line-height:1.2;margin:5px 0}.summary-score small{font-size:13px;color:var(--muted);font-weight:600}
-  .indicator-box{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px}.indicator-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.indicator-head h3{margin:0;font-size:15px}.indicator-note{font-size:12px;color:var(--muted)}.indicator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.indicator-item{border:1px solid #e5e7eb;border-radius:9px;padding:8px 10px;background:#fafafa}.indicator-item.warn{border-color:#fdba74;background:#fff7ed}.indicator-item.good{border-color:#bbf7d0;background:#f0fdf4}.indicator-item .ik{font-size:11px;color:var(--muted)}.indicator-item .iv{font-size:17px;font-weight:700;margin:2px 0}.indicator-item .is{font-size:11px;color:var(--muted);line-height:1.35}.indicator-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}.indicator-table th,.indicator-table td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:right}.indicator-table th:first-child,.indicator-table td:first-child{text-align:left}.indicator-table th{color:var(--muted);font-weight:600}.indicator-advice{margin-top:10px;padding:8px 10px;border-radius:8px;background:#f5f7ff;color:#3730a3;font-size:12px;line-height:1.5}.indicator-details summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;padding:2px 0}.indicator-details summary::marker{color:var(--brand)}
+  .indicator-box{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px}.indicator-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.indicator-head h3{margin:0;font-size:15px}.indicator-note{font-size:12px;color:var(--muted)}.indicator-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.indicator-item{position:relative;border:1px solid #e5e7eb;border-radius:9px;padding:8px 10px;background:#fafafa}.indicator-item.has-target-action{padding-bottom:39px}.indicator-item.warn{border-color:#fdba74;background:#fff7ed}.indicator-item.good{border-color:#bbf7d0;background:#f0fdf4}.indicator-item .ik{font-size:11px;color:var(--muted)}.indicator-item .iv{font-size:17px;font-weight:700;margin:2px 0}.indicator-item .is{font-size:11px;color:var(--muted);line-height:1.35}.metric-optimize-btn{position:absolute;left:10px;bottom:8px;border:1px solid #fb923c;background:#fff;color:#c2410c;border-radius:7px;padding:4px 8px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 1px 2px rgba(194,65,12,.08)}.metric-optimize-btn:hover{background:#ffedd5;border-color:#f97316}.metric-optimize-btn:disabled{opacity:.55;cursor:wait}.indicator-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}.indicator-table th,.indicator-table td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:right}.indicator-table th:first-child,.indicator-table td:first-child{text-align:left}.indicator-table th{color:var(--muted);font-weight:600}.indicator-advice{margin-top:10px;padding:8px 10px;border-radius:8px;background:#f5f7ff;color:#3730a3;font-size:12px;line-height:1.5}.indicator-details summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;padding:2px 0}.indicator-details summary::marker{color:var(--brand)}
   .indicator-details{display:none}
   #metrics{display:none}
   .indicator-item.metric-trigger{cursor:pointer}.indicator-item.metric-trigger:hover{border-color:var(--brand);box-shadow:0 0 0 2px #e0e7ff}.indicator-item.metric-trigger .is{color:var(--brand)}
   .metric-popup-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}.metric-popup{width:min(560px,100%);max-height:min(78vh,620px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(15,23,42,.25);padding:18px}.metric-popup-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.metric-popup h3{margin:0;font-size:16px}.metric-popup-close{border:0;background:#f1f5f9;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:16px}.metric-popup-body{font-size:13px;line-height:1.6;margin-top:12px}.metric-popup-body table{width:100%;border-collapse:collapse;margin-top:8px}.metric-popup-body th,.metric-popup-body td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:right}.metric-popup-body th:first-child,.metric-popup-body td:first-child{text-align:left}
+  .target-opt-status{border:1px solid #c7d2fe;background:#f5f7ff;color:#3730a3;border-radius:9px;padding:10px 12px}.target-opt-compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0}.target-opt-value{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;background:#fafafa}.target-opt-value.good{border-color:#86efac;background:#f0fdf4}.target-opt-value b{display:block;font-size:20px;margin-top:3px}.target-opt-arrow{font-size:20px;color:var(--brand);font-weight:700}.target-opt-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.target-opt-meta>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}.target-opt-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.target-opt-actions .btn{padding:7px 11px;font-size:12px}
   .summary-note{font-size:12px;color:var(--muted)}
   .issue-list{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.issue-list h3{margin:0 0 7px;font-size:14px}.issue{font-size:13px;padding:4px 0}.issue.ok{color:#166534}.issue.bad{color:#b91c1c}
   .result-details{margin:16px 0}.result-details>summary{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;background:#fafbff}.result-details[open]>summary{border-radius:12px 12px 0 0;color:var(--brand)}
@@ -480,6 +481,7 @@
   var lastRenderContext = null;
   var lastRunSpec = null;
   var lastComparison = null;
+  var targetOptimizationBusy = false;
 
   function $(id){return document.getElementById(id);}
   function show(el){el.classList.remove('hidden');}
@@ -830,26 +832,31 @@
   }
 
   
-  function compositeScore(s, scoreCols, calc, maxes){
+  function compositeScore(s, scoreCols, calc, maxes, weights){
     calc = calc||{modes:['avg']};
     var modes = calc.modes&&calc.modes.length? calc.modes : ['avg'];
     var scores = scoreCols.map(function(k){
       var v=s.scores[k];
       if(v==null || isNaN(v)) return null;
-      return maxes && maxes[k] ? v/maxes[k]*100 : v;
-    }).filter(function(v){ return v!=null && !isNaN(v); });
+      return {value:maxes && maxes[k] ? v/maxes[k]*100 : v, weight:weights&&weights[k]!=null?Math.max(0,Number(weights[k])||0):1};
+    }).filter(function(v){ return v!=null && isFinite(v.value); });
     if(!scores.length) return NaN;
+    var weightedMean=function(items){
+      var total=0,weightTotal=0;
+      items.forEach(function(item){var w=item.weight>0?item.weight:0;total+=item.value*w;weightTotal+=w;});
+      return weightTotal?total/weightTotal:items.reduce(function(a,b){return a+b.value;},0)/items.length;
+    };
     var vals = [];
     // 优秀率/及格率/等级率属于“班级层指标”，不再在单个学生的多门学科间计算。
     // 学生层综合分只负责排序与均分；班级率在 cost/analytics 中按学生人数计算。
-    if(modes.indexOf('avg')>=0){ vals.push(scores.reduce(function(a,b){return a+b;},0)/scores.length); }
+    if(modes.indexOf('avg')>=0){ vals.push(weightedMean(scores)); }
     if(modes.indexOf('median')>=0){
-      var sorted=scores.slice().sort(function(a,b){return a-b;});
+      var sorted=scores.map(function(item){return item.value;}).sort(function(a,b){return a-b;});
       var mid=Math.floor(sorted.length/2);
       vals.push(sorted.length%2? sorted[mid] : (sorted[mid-1]+sorted[mid])/2);
     }
     // 只勾选率类口径时，仍以学生平均分作为排名基础。
-    if(!vals.length) vals.push(scores.reduce(function(a,b){return a+b;},0)/scores.length);
+    if(!vals.length) vals.push(weightedMean(scores));
     return vals.reduce(function(a,b){return a+b;},0)/vals.length;
   }
 
@@ -960,14 +967,14 @@
     }
     var presets={
       ordinary:{label:'标准均衡',mode:'total',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:false,bandStep:10,groups:null,restarts:250,text:'班级人数和总分均值基本均衡。'},
-      'total-top':{label:'尖子生均衡',mode:'total',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:'top',restarts:400,text:'总分前 20% 学生按班硬均摊，同时保持总分均值接近。'},
-      'total-bottom':{label:'低分生均衡',mode:'total',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:'bottom',restarts:400,text:'总分后 20% 学生按班硬均摊，同时保持总分均值接近。'},
-      'total-layered':{label:'全层次均衡',mode:'total',modes:['avg','median'],scoreTh:2,varTh:.1,subjW:false,variance:true,band:true,bandStep:5,bandPenalty:14,bandPower:2,groups:'both',restarts:650,refineSteps:6000,text:'同时硬均摊总分前 20% 与后 20% 学生，并优先拉齐 5 分档、均值和班内层次。'},
-      elite:{label:'设置重点班',mode:'total',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:false,groups:null,restarts:350,elite:true,text:'按总分从高到低优先填充指定重点班，其余班级继续保持人数和总分均衡。'},
-      subject:{label:'科目基础均衡',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:true,bandStep:10,groups:false,restarts:250,text:'按所选科目均值和分数档位均匀分配。'},
-      layered:{label:'多科综合均衡',mode:'subjects',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:true,variance:true,band:true,bandStep:10,groups:false,restarts:500,text:'按指定多科综合分均衡，同时关注各科均分、方差和档位。'},
-      weighted:{label:'重点科目均衡',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:true,variance:false,band:false,groups:false,restarts:300,text:'按不同科目权重计算综合分，优先拉齐重点科目。'},
-      'subject-band':{label:'科目分档打散',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:false,restarts:350,text:'按所选科目的高、中、低分档，将学生均匀分配到各班。'}
+      'total-top':{label:'尖子生均衡',mode:'total',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:false,variance:false,band:false,bandStep:5,groups:'top',restarts:400,text:'只对总分前 20% 学生按班硬均摊，同时保持总分均值接近。'},
+      'total-bottom':{label:'低分生均衡',mode:'total',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:false,variance:false,band:false,bandStep:5,groups:'bottom',restarts:400,text:'只对总分后 20% 学生按班硬均摊，同时保持总分均值接近。'},
+      'total-layered':{label:'全层次均衡',mode:'total',modes:['avg','median'],scoreTh:2,varTh:.1,subjW:false,variance:true,band:true,bandStep:5,bandPenalty:10,bandPower:1,groups:'both',restarts:650,refineSteps:6000,text:'同时硬均摊总分前 20% 与后 20% 学生，并兼顾 5 分档、均值和班内层次。'},
+      elite:{label:'设置重点班',mode:'total',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:false,groups:null,restarts:350,elite:true,text:'按总分优先填充指定重点班；默认关闭性别平衡，其余班级继续保持人数和总分均衡。'},
+      subject:{label:'科目基础均衡',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:false,bandStep:10,groups:false,singleSubject:true,restarts:250,text:'默认选择一个科目，按该科均分分班；可在下方改选其他科目。'},
+      layered:{label:'多科综合均衡',mode:'subjects',modes:['avg','median'],scoreTh:2.5,varTh:.1,subjW:true,variance:true,band:true,bandStep:10,groups:false,equalWeights:true,restarts:500,text:'按多科等权综合分均衡，同时关注各科均分、方差和档位。'},
+      weighted:{label:'重点科目均衡',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:true,variance:false,band:false,groups:false,restarts:300,text:'按下方设置的科目权重计算综合分，优先拉齐重点科目。'},
+      'subject-band':{label:'科目分档打散',mode:'subjects',modes:['avg'],scoreTh:3,varTh:.1,subjW:false,variance:false,band:true,bandStep:5,groups:false,restarts:350,text:'按所选科目的 5 分档将学生打散到各班；如需高、中、低三档，请调整档位步长。'}
     };
     var p=presets[name]||presets.ordinary;
     activePreset=name;
@@ -981,11 +988,16 @@
     document.querySelectorAll('.calc-mode').forEach(function(c){c.checked=p.modes.indexOf(c.value)>=0;});
     Array.from($('scoreCol').options).forEach(function(o){o.selected=true;});
     refreshScoreMode();
+    if(p.singleSubject){
+      var firstSubject=subjectScoreCols()[0];
+      if(firstSubject) Array.from($('scoreCol').options).forEach(function(o){o.selected=o.value===firstSubject;});
+      renderScoreMaxes();
+    }
     renderSubjW(); renderBandW(); renderVarW();
     if(p.subjW){
       $('subjWCfg').querySelectorAll('input[data-subj]').forEach(function(inp){
         var k=inp.dataset.subj||'';
-        inp.value=/数学|物理|化学|数理/.test(k)?2.5:(/语文|英语/.test(k)?2:1);
+        inp.value=p.equalWeights?'1':(/数学|物理|化学|数理/.test(k)?2.5:(/语文|英语/.test(k)?2:1));
       });
     }
     if(p.variance){
@@ -1401,6 +1413,49 @@
 
 
   
+  function targetedMetricPenalty(result, N, settings){
+    var metric=settings.targetMetric;
+    if(!metric) return 0;
+    var classes=result.classes;
+    function spread(values){return values.length?Math.max.apply(null,values)-Math.min.apply(null,values):0;}
+    if(metric==='size'){
+      var sizes=classes.map(function(cl){return cl.length;});
+      var caps=result.capacities||[];
+      var capError=sizes.reduce(function(t,n,i){return t+Math.abs(n-(caps[i]==null?n:caps[i]));},0);
+      return spread(sizes)*1600+capError*6000;
+    }
+    if(metric==='gender'){
+      return ['男','女'].reduce(function(total,gender){
+        return total+spread(classes.map(function(cl){return cl.filter(function(s){return s.gender===gender;}).length;}))*900;
+      },0);
+    }
+    var scoreClasses=classes.filter(function(_,i){return !settings.elite||i!==settings.eliteClass;});
+    if(!scoreClasses.length) scoreClasses=classes.slice();
+    if(metric==='mean'){
+      var avgs=scoreClasses.map(function(cl){var vals=cl.filter(function(s){return !s._scoreMissing;}).map(function(s){return s._score;});return vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;});
+      return spread(avgs)/(settings.globalScoreSd||1)*750;
+    }
+    if(metric==='median'){
+      var medians=scoreClasses.map(function(cl){var vals=cl.filter(function(s){return !s._scoreMissing;}).map(function(s){return s._score;}).sort(function(a,b){return a-b;});if(!vals.length)return 0;var mid=Math.floor(vals.length/2);return vals.length%2?vals[mid]:(vals[mid-1]+vals[mid])/2;});
+      return spread(medians)/(settings.globalScoreSd||1)*750;
+    }
+    if(metric==='variance'){
+      var variances=scoreClasses.map(function(cl){var vals=cl.filter(function(s){return !s._scoreMissing;}).map(function(s){return s._score;});if(vals.length<2)return 0;var avg=vals.reduce(function(a,b){return a+b;},0)/vals.length;return vals.reduce(function(t,x){return t+(x-avg)*(x-avg);},0)/vals.length;});
+      var overallVar=Math.pow(settings.globalScoreSd||1,2)||1;
+      return spread(variances)/overallVar*1100;
+    }
+    if(metric==='band'){
+      var step=settings.bandStep||5, penalty=0, scoreCols=settings.scoreCols||[];
+      scoreCols.forEach(function(sub){
+        var map={};
+        classes.forEach(function(cl,ci){cl.forEach(function(s){var v=num(s.scores[sub]);if(isNaN(v))return;var key=Math.floor(v/step);if(!map[key])map[key]=Array(N).fill(0);map[key][ci]++;});});
+        Object.keys(map).forEach(function(key){var diff=spread(map[key]);penalty+=diff*diff*260;});
+      });
+      return penalty;
+    }
+    return 0;
+  }
+
   function cost(result, N, settings){
     var classes=result.classes;
     var sizes=classes.map(function(cl){return cl.length;});
@@ -1495,6 +1550,7 @@
         }
       });
     }
+    cost += targetedMetricPenalty(result,N,settings);
     var left=result.remaining.reduce(function(a,b){return a+Math.max(0,b);},0);
     cost += left*5;
     return cost;
@@ -1636,7 +1692,7 @@
         return $('scoreMode').value==='subjects' && settings.scoreMaxes[k] ? v/settings.scoreMaxes[k]*100 : v;
       }).filter(function(v){return !isNaN(v);});
       s._baseScore=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:NaN;
-      s._score=compositeScore(s,activeScores,calc,settings.scoreMaxes); s._scoreMissing=isNaN(s._score);
+      s._score=compositeScore(s,activeScores,calc,settings.scoreMaxes,settings.subjW?settings.weights:null); s._scoreMissing=isNaN(s._score);
     });
     var knownScores=students.filter(function(s){return !s._scoreMissing;}).map(function(s){return s._score;});
     if(settings.balanceScore&&!knownScores.length){alert('已启用成绩均衡，但所选成绩列没有有效数字。请返回字段映射检查成绩列，或关闭成绩均衡。');return;}
@@ -1648,7 +1704,15 @@
       var eliteTarget=settings.eliteClass;
       var lockedIn=students.filter(function(s){return isActiveLock(s,settings,N)&&s.reqClass===eliteTarget+1;}).length;
       var need=Math.max(0,(caps[eliteTarget]||0)-lockedIn);
-      settings.eliteIds=students.filter(function(s){return !isActiveLock(s,settings,N);}).sort(function(a,b){var d=b._score-a._score;return Math.abs(d)>1e-9?d:tieValue(settings.seed,a.id)-tieValue(settings.seed,b.id);}).slice(0,need).map(function(s){return s.id;});
+      var usedEliteNames={};
+      students.forEach(function(s){if(isActiveLock(s,settings,N)&&s.reqClass===eliteTarget+1) usedEliteNames[s.name]=true;});
+      var eliteCandidates=students.filter(function(s){return !isActiveLock(s,settings,N);}).sort(function(a,b){var d=b._score-a._score;return Math.abs(d)>1e-9?d:tieValue(settings.seed,a.id)-tieValue(settings.seed,b.id);});
+      settings.eliteIds=[];
+      eliteCandidates.forEach(function(s){
+        if(settings.eliteIds.length>=need) return;
+        if(settings.avoidSameName&&usedEliteNames[s.name]) return;
+        settings.eliteIds.push(s.id); usedEliteNames[s.name]=true;
+      });
     }
     if($('optGroups').checked){
       var specs=groupSpecs();
@@ -1885,6 +1949,138 @@
     if((a.groupsStats||[]).some(function(g){return !g.ok;})||(a.tagStats||[]).some(function(t){return !t.ok;})) score=Math.min(score,69);
     if(settings.avoidSameName&&a.nameConflicts>0) score=Math.min(score,79);
     return {score:Math.round(clampPct(score)*10)/10,parts:parts};
+  }
+
+  function targetMetricInfo(metric,a,settings,th){
+    if(metric==='size') return {label:'人数极差',value:a.sizeDiff,text:a.sizeDiff+' 人',target:'≤ 1 人'};
+    if(metric==='gender'){
+      var gd=Math.max(a.gDiff['男'],a.gDiff['女']);
+      return {label:'性别分布',value:gd,text:'男 '+a.gDiff['男']+' / 女 '+a.gDiff['女']+' 人',target:'男、女均 ≤ 1 人'};
+    }
+    if(metric==='mean') return {label:'平均分极差',value:a.compAvgRange,text:a.compAvgRange.toFixed(2)+' 分',target:'≤ '+th.toFixed(1)+' 分'};
+    if(metric==='median') return {label:'中位数极差',value:a.medianRange,text:a.medianRange.toFixed(2)+' 分',target:'≤ '+(th*1.5).toFixed(1)+' 分'};
+    if(metric==='variance'){
+      var ratio=a.overallVar>0?a.compVarRange/a.overallVar:0,limit=settings.varTh||.1;
+      return {label:'方差极差',value:ratio,text:a.compVarRange.toFixed(2)+'（总体 '+(ratio*100).toFixed(1)+'%）',target:'占总体 ≤ '+(limit*100).toFixed(1)+'%'};
+    }
+    if(metric==='band'){
+      var maxBand=0;Object.keys(a.bandImb||{}).forEach(function(k){maxBand=Math.max(maxBand,a.bandImb[k]);});
+      return {label:'档位最大极差',value:maxBand,text:maxBand+' 人',target:'≤ 1 人'};
+    }
+    return {label:'当前指标',value:Infinity,text:'—',target:'—'};
+  }
+
+  function cloneAssignmentResult(result){
+    return {classes:result.classes.map(function(cl){return cl.slice();}),remaining:(result.remaining||[]).slice(),capacities:(result.capacities||[]).slice()};
+  }
+
+  function renderTargetOptimizationResult(popup,metric,before,best,settings,th){
+    if(!popup||!popup.isConnected) return;
+    var afterInfo=targetMetricInfo(metric,best.analytics,settings,th);
+    var improved=afterInfo.value<before.info.value-1e-6;
+    var reached=metric==='mean'?afterInfo.value<=th:(metric==='median'?afterInfo.value<=th*1.5:(metric==='variance'?afterInfo.value<=(settings.varTh||.1):afterInfo.value<=1));
+    var scoreDelta=best.balance.score-before.balance.score;
+    var qualitySafe=scoreDelta>=-5;
+    var body=popup.querySelector('.metric-popup-body');
+    body.innerHTML='<div class="target-opt-status"><b>'+(improved&&!qualitySafe?'指标改善，但整体质量下降明显':(reached?'已达到目标范围':(improved?'指标已有改善，仍建议人工复核':'未找到更优方案')))+'</b><br>'
+      +(improved?(qualitySafe?'系统已优先压低该指标，且没有新增硬约束违约，整体规则达成度下降不超过 5 分。':'该候选没有新增硬约束违约，但其他均衡指标退步较多，因此不推荐直接应用。'):'在现有锁定、容量、特殊规则和整体质量保护线下，本轮候选方案未能安全改善该指标。')+'</div>'
+      +'<div class="target-opt-compare"><div class="target-opt-value"><span>优化前</span><b>'+before.info.text+'</b></div><div class="target-opt-arrow">→</div><div class="target-opt-value '+(improved?'good':'')+'"><span>优化后</span><b>'+afterInfo.text+'</b></div></div>'
+      +'<div class="target-opt-meta"><div><b>目标范围</b><br>'+afterInfo.target+'</div><div><b>当前规则达成度</b><br>'+before.balance.score+' → '+best.balance.score+(scoreDelta===0?'':('（'+(scoreDelta>0?'+':'')+scoreDelta.toFixed(1)+'）'))+'</div><div><b>硬约束违约</b><br>'+before.analytics.hardViolations+' → '+best.analytics.hardViolations+'</div><div><b>容量溢出</b><br>'+before.analytics.overflow+' → '+best.analytics.overflow+' 人</div></div>'
+      +(!reached&&improved?'<div class="hint" style="margin-top:10px">已经找到当前规则下更好的方案，但仍未完全进入目标范围；可应用后再次优化，或适当放宽互相冲突的限制。</div>':'')
+      +(improved&&!qualitySafe?'<div class="warnbox" style="margin-top:10px"><b>取舍提醒：</b>目标指标虽然改善，但当前规则达成度下降超过 5 分。建议保留原方案，或先调整互相冲突的规则后再试。</div>':'')
+      +'<div class="target-opt-actions"><button type="button" class="btn gray target-opt-cancel">'+(improved?'保留原方案':'关闭')+'</button>'+(improved?'<button type="button" class="btn '+(qualitySafe?'':'ghost')+' target-opt-apply">'+(qualitySafe?'应用此方案':'仍然应用')+'</button>':'')+'</div>';
+    popup.dataset.busy='0';
+    popup.querySelector('.metric-popup-close').disabled=false;
+    popup.querySelector('.target-opt-cancel').addEventListener('click',function(){popup.remove();});
+    var apply=popup.querySelector('.target-opt-apply');
+    if(apply) apply.addEventListener('click',function(){
+      var spec=lastRunSpec;
+      if(!spec){popup.remove();return;}
+      var appliedSettings=Object.assign({},spec.settings,{seed:best.seed});
+      delete appliedSettings.targetMetric;
+      var appliedOpts=Object.assign({},spec.opts,{seed:best.seed,costs:best.costs,bestCost:best.bestCost,rounds:best.rounds,algorithm:'BalancedClass 2.0 · '+before.info.label+'针对优化'});
+      lastResult=best.result;
+      lastRunSpec={N:spec.N,caps:spec.caps.slice(),settings:appliedSettings,scoreCols:spec.scoreCols.slice(),opts:appliedOpts,restarts:spec.restarts};
+      lastComparison=null;
+      var compare=$('comparePanel');if(compare)hide(compare);
+      popup.remove();
+      renderResult(best.result,spec.N,appliedSettings,spec.scoreCols,spec.caps,appliedOpts);
+      goStep(4,true);
+    });
+  }
+
+  async function runTargetedOptimization(metric){
+    if(targetOptimizationBusy) return;
+    if(!lastRunSpec||!lastResult){alert('请先完成一次分班，再进行针对优化。');return;}
+    var spec=lastRunSpec,th=parseFloat($('scoreTh').value)||0;
+    var beforeAnalytics=computeAnalytics(lastResult,spec.N,spec.settings,spec.scoreCols,spec.caps,th);
+    var before={analytics:beforeAnalytics,balance:computeBalanceScore(beforeAnalytics,spec.settings,th)};
+    before.info=targetMetricInfo(metric,beforeAnalytics,spec.settings,th);
+    var popup=document.createElement('div');
+    popup.className='metric-popup-backdrop';popup.dataset.busy='1';
+    popup.innerHTML='<div class="metric-popup" role="dialog" aria-modal="true"><div class="metric-popup-head"><h3>针对优化 · '+before.info.label+'</h3><button class="metric-popup-close" type="button" aria-label="关闭" disabled>×</button></div><div class="metric-popup-body"><div class="target-opt-status"><b>正在生成针对性方案…</b><br><span class="target-opt-progress">准备分析当前分班结果</span></div><div class="hint" style="margin-top:10px">目标：'+before.info.text+' → '+before.info.target+'。优化期间优先改善这一项，同时保留指定班级、班级容量和其他硬约束。</div></div></div>';
+    document.body.appendChild(popup);
+    var close=function(){if(popup.dataset.busy!=='1')popup.remove();};
+    popup.querySelector('.metric-popup-close').addEventListener('click',close);
+    popup.addEventListener('click',function(e){if(e.target===popup)close();});
+    targetOptimizationBusy=true;
+    document.querySelectorAll('.metric-optimize-btn').forEach(function(btn){btn.disabled=true;});
+    if($('compareBtn'))$('compareBtn').disabled=true;
+    $('rerunBtn').disabled=true;
+    try{
+      var refineSteps=Math.max(2200,Math.min(7000,(spec.settings.refineSteps||3200)+1000));
+      var seedBase=(spec.settings.seed||20260820)>>>0;
+      var seeds=[(seedBase+3101)>>>0,(seedBase+6203)>>>0,(seedBase+9301)>>>0];
+      var candidates=[];
+      for(var i=0;i<seeds.length;i++){
+        var progress=popup.querySelector('.target-opt-progress');
+        var useGlobal=i===seeds.length-1;
+        if(progress)progress.textContent='候选方案 '+(i+1)+' / '+seeds.length+'：'+(useGlobal?'生成新的对照方案':'从当前方案进行局部交换');
+        await tick();
+        var targetedSettings=Object.assign({},spec.settings,{targetMetric:metric,refineSteps:refineSteps,seed:seeds[i]});
+        var refined,candidateCosts=[],candidateBestCost,candidateRounds=3;
+        if(useGlobal){
+          var targetRestarts=Math.max(60,Math.min(spec.restarts||160,160));
+          var solved=await solveCandidate(spec.N,spec.caps,targetedSettings,targetRestarts,seeds[i],async function(done,total,bestCost,phase){
+            var el=popup.querySelector('.target-opt-progress');
+            if(el)el.textContent='候选方案 '+(i+1)+' / '+seeds.length+'：'+(phase==='refine'?'对照方案局部优化':('随机重启 '+done+' / '+total));
+            await tick();
+          });
+          refined=solved.best;candidateCosts=solved.costs;candidateBestCost=solved.bestCost;candidateRounds=targetRestarts;
+        }else{
+          refined=refine(cloneAssignmentResult(lastResult),spec.N,targetedSettings);
+          candidateBestCost=cost(refined,spec.N,targetedSettings);
+        }
+        var analytics=computeAnalytics(refined,spec.N,spec.settings,spec.scoreCols,spec.caps,th);
+        var balance=computeBalanceScore(analytics,spec.settings,th);
+        candidates.push({result:refined,analytics:analytics,balance:balance,info:targetMetricInfo(metric,analytics,spec.settings,th),seed:seeds[i],costs:candidateCosts,bestCost:candidateBestCost,rounds:candidateRounds});
+        await tick();
+      }
+      var eligible=candidates.filter(function(c){return c.analytics.hardViolations<=before.analytics.hardViolations&&c.analytics.overflow<=before.analytics.overflow&&c.analytics.capacityDeviation<=before.analytics.capacityDeviation;});
+      var improvedCandidates=eligible.filter(function(c){return c.info.value<before.info.value-1e-6;});
+      var safeCandidates=improvedCandidates.filter(function(c){return c.balance.score>=before.balance.score-5;});
+      var best=safeCandidates.reduce(function(current,candidate){
+        if(!current)return candidate;
+        if(candidate.info.value<current.info.value-1e-6)return candidate;
+        if(Math.abs(candidate.info.value-current.info.value)<=1e-6&&candidate.balance.score>current.balance.score)return candidate;
+        return current;
+      },null);
+      if(!best)best=improvedCandidates.reduce(function(current,candidate){
+        if(!current)return candidate;
+        if(candidate.balance.score>current.balance.score+1e-6)return candidate;
+        if(Math.abs(candidate.balance.score-current.balance.score)<=1e-6&&candidate.info.value<current.info.value)return candidate;
+        return current;
+      },null);
+      if(!best)best={result:lastResult,analytics:before.analytics,balance:before.balance,info:before.info,seed:seedBase,costs:[],bestCost:cost(lastResult,spec.N,spec.settings),rounds:0};
+      renderTargetOptimizationResult(popup,metric,before,best,spec.settings,th);
+    }catch(err){
+      if(popup&&popup.isConnected){popup.dataset.busy='0';popup.querySelector('.metric-popup-close').disabled=false;popup.querySelector('.metric-popup-body').innerHTML='<div class="warnbox"><b>针对优化未完成</b><br>'+esc(err&&err.message?err.message:String(err))+'</div><div class="target-opt-actions"><button type="button" class="btn gray target-opt-cancel">关闭</button></div>';popup.querySelector('.target-opt-cancel').addEventListener('click',function(){popup.remove();});}
+    }finally{
+      targetOptimizationBusy=false;
+      document.querySelectorAll('.metric-optimize-btn').forEach(function(btn){btn.disabled=false;});
+      if($('compareBtn'))$('compareBtn').disabled=false;
+      $('rerunBtn').disabled=false;
+    }
   }
 
   function renderGauge(bs, el){
@@ -2247,13 +2443,11 @@
       if(!groupsOk)lines.push('部分指定的特殊条件群体（如后进生/特长生）在各班分配还不够均匀');
       if(!bandOk)lines.push('部分分数段分布略有差异'+(bandLine?('（'+bandLine+'）'):'')+'，建议重点查看高分段和低分段');
       if(varianceNeedsReview)lines.push(varianceText+'（方差极差 '+a.compVarRange.toFixed(2)+'）。'+varianceAction);
+      var issueHtml=lines.length?'<div class="issue-list"><h3>需要复核</h3>'+lines.map(function(line){return '<div class="issue bad">⚠ '+esc(line)+'</div>';}).join('')+'</div>':'';
       msg.innerHTML='<div class="result-summary">'
-        +'<div class="summary-main warn"><div class="summary-title">分班完成 · 需人工复核</div>'
+        +'<div class="summary-main"><div class="summary-title">分班完成</div>'
         +'<div class="summary-score">'+bs.score+'<small> / 100　当前规则达成度</small></div>'
-        +'<div class="summary-note">'+total+' 名学生已分为 '+N+' 个班，各班人数：'+sizeLine+'。</div></div>'
-        +'<div class="issue-list"><h3>发现 '+lines.length+' 项需要关注的问题</h3>'
-        +lines.map(function(x){return '<div class="issue bad">✗ '+x+'</div>';}).join('')
-        +'<div class="issue" style="margin-top:6px;color:var(--muted)">建议调整设置后重新分班，或人工微调少数学生。</div></div></div>';
+        +'<div class="summary-note">'+total+' 名学生已分为 '+N+' 个班，各班人数：'+sizeLine+'。</div></div>'+issueHtml+'</div>';
     }
     // 保留完成/复核摘要，并在其后补充可展开的数据看板。
     // 将当前方案的关键指征集中展示，便于下一轮调整时判断应该加强哪一类均衡。
@@ -2281,12 +2475,12 @@
     var indicatorItems=[
       ['班级数',N+' 个','总人数 '+total+' 人','good'],
       ['当前规则达成度',bs.score.toFixed(1)+'/100',scoreLabel(bs.score),bs.score>=85?'good':(bs.score<70?'warn':'')],
-      ['人数极差',a.sizeDiff+' 人','各班 '+a.sizes.join(' / ')+' 人',a.sizeDiff<=1?'good':'warn','metric-trigger'],
-      ['性别分布','男 '+bg.boys+' / 女 '+bg.girls,settings.balanceGender?'已启用平衡':'未启用平衡',!settings.balanceGender|| (a.gDiff['男']<=1&&a.gDiff['女']<=1)?'good':'warn'],
-      ['平均分极差',a.compAvgRange.toFixed(2)+' 分','目标 ≤ '+th.toFixed(1)+' 分',a.compAvgRange<=th?'good':'warn','metric-trigger'],
-      ['中位数极差',a.medianRange.toFixed(2)+' 分','反映班级中部水平',a.medianRange<=th*1.5?'good':'warn','metric-trigger'],
-      ['方差极差',a.compVarRange.toFixed(2),'占总体方差 '+(varRatio*100).toFixed(1)+'%',!settings.varScore||varRatio<=(settings.varTh||.1)?'good':'warn','metric-trigger'],
-      ['档位最大极差',settings.band?(maxBand+' 人'):'未启用',settings.band?'每档各班人数最大差 · 点击查看具体分布':'未启用档位均衡',!settings.band||maxBand<=1?'good':'warn',settings.band?'metric-trigger':''],
+      ['人数极差',a.sizeDiff+' 人','各班 '+a.sizes.join(' / ')+' 人',a.sizeDiff<=1?'good':'warn','metric-trigger','size'],
+      ['性别分布','男 '+bg.boys+' / 女 '+bg.girls,settings.balanceGender?'已启用平衡':'未启用平衡',!settings.balanceGender|| (a.gDiff['男']<=1&&a.gDiff['女']<=1)?'good':'warn','','gender'],
+      ['平均分极差',a.compAvgRange.toFixed(2)+' 分','目标 ≤ '+th.toFixed(1)+' 分',a.compAvgRange<=th?'good':'warn','metric-trigger','mean'],
+      ['中位数极差',a.medianRange.toFixed(2)+' 分','反映班级中部水平',a.medianRange<=th*1.5?'good':'warn','metric-trigger','median'],
+      ['方差极差',a.compVarRange.toFixed(2),'占总体方差 '+(varRatio*100).toFixed(1)+'%',!settings.varScore||varRatio<=(settings.varTh||.1)?'good':'warn','metric-trigger','variance'],
+      ['档位最大极差',settings.band?(maxBand+' 人'):'未启用',settings.band?'每档各班人数最大差 · 点击查看具体分布':'未启用档位均衡',!settings.band||maxBand<=1?'good':'warn',settings.band?'metric-trigger':'','band'],
       ['男生极差',a.gDiff['男']+' 人','各班男生人数差',!settings.balanceGender||a.gDiff['男']<=1?'good':'warn','metric-trigger'],
       ['女生极差',a.gDiff['女']+' 人','各班女生人数差',!settings.balanceGender||a.gDiff['女']<=1?'good':'warn','metric-trigger'],
       ['最高分极差',extremeDiff(indicatorRows.map(function(r){return {label:r.index+'班',value:r.highest};}),function(v){return v.toFixed(2)+' 分'}),'各班最高分差异 · 点击查看','', 'metric-trigger'],
@@ -2314,13 +2508,17 @@
     var metricDetails=[null,null,sizeDetail,null,avgDetail,medianDetail,varianceDetail,bandDetailHtml,genderDetail('男'),genderDetail('女'),highestDetail,lowestDetail];
     var metricExplanations=[null,null,'比较各班人数最多和最少的差距；数值越大，班级人数越不均匀。',null,'比较各班平均分最高班与最低班的分数差；反映班级整体成绩是否接近。','比较各班中位数最高班与最低班的分数差；反映各班中间层学生的成绩水平是否接近。','比较各班成绩方差最高班与最低班的差；反映班内高低分分布和层次结构是否接近。','找出分数档中各班人数差异最大的档位；反映高、中、低分学生是否在班级间打散。','比较各班男生人数最多班与最少班的差；反映男生性别结构是否均衡。','比较各班女生人数最多班与最少班的差；反映女生性别结构是否均衡。','比较各班最高分最高班与最低班的差；反映尖子生最高分是否集中。','比较各班最低分最高班与最低班的差；反映低分端是否集中在某些班。'];
     var indicatorHtml='<div class="indicator-box"><div class="indicator-head"><h3>数据看板</h3><span class="indicator-note">当前分班结果及优化参考指征</span></div><div class="indicator-grid">';
-    indicatorItems.forEach(function(item,index){indicatorHtml+='<div class="indicator-item '+item[3]+' '+(item[4]||'')+'"'+(item[4]?' role="button" tabindex="0" title="点击查看班级间具体差异" data-metric-index="'+index+'"':'')+'><div class="ik">'+item[0]+'</div><div class="iv">'+item[1]+'</div><div class="is">'+item[2]+'</div></div>';});
+    indicatorItems.forEach(function(item,index){
+      var canTarget=item[3]==='warn'&&item[5];
+      indicatorHtml+='<div class="indicator-item '+item[3]+' '+(item[4]||'')+' '+(canTarget?'has-target-action':'')+'"'+(item[4]?' role="button" tabindex="0" title="点击查看班级间具体差异" data-metric-index="'+index+'"':'')+'><div class="ik">'+item[0]+'</div><div class="iv">'+item[1]+'</div><div class="is">'+item[2]+'</div>'+(canTarget?'<button type="button" class="metric-optimize-btn" data-target-metric="'+item[5]+'" title="优先改善'+item[0]+'">针对优化</button>':'')+'</div>';
+    });
     indicatorHtml+='</div><div class="indicator-advice compare-advice"><span><b>优化提示：</b>'+advice.join(' ')+'</span><button type="button" class="btn gray" id="compareBtn">方案优化</button></div></div>';
     var comparePanel=$('comparePanel');
     if(comparePanel) comparePanel.remove();
     document.querySelectorAll('.indicator-box').forEach(function(box){box.remove();});
     msg.insertAdjacentHTML('afterend',indicatorHtml);
     $('compareBtn').addEventListener('click',runComparison);
+    document.querySelectorAll('.metric-optimize-btn').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();runTargetedOptimization(btn.dataset.targetMetric);});});
     var indicatorBox=msg.nextElementSibling;
     if(comparePanel&&indicatorBox) indicatorBox.insertAdjacentElement('afterend',comparePanel);
     document.querySelectorAll('.metric-trigger').forEach(function(trigger){
