@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ClassG 智能分班系统 - 四步完成分班 </title>
+<title>CC智能均衡分班系统 · 四步完成分班</title>
 <script src="vendor/xlsx.full.min.js"></script>
 <style>
   :root{
@@ -13,15 +13,7 @@
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  header.hero{background:var(--brand-grad);color:#fff;padding:16px 20px 14px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  header.hero h1{margin:0 0 2px;font-size:20px;letter-spacing:.5px}
-  header.hero p{margin:0;opacity:.92;font-size:13px}
-  .help-link{display:inline-flex;align-items:center;margin-top:10px;padding:5px 11px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-size:12px;background:rgba(255,255,255,.12)}
-  .help-link:hover{background:rgba(255,255,255,.24)}
-  .stats{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
-  .stats div{background:rgba(255,255,255,.14);border-radius:10px;padding:4px 12px;font-size:12px}
-  .stats b{display:inline;font-size:14px;margin-right:2px}
   main{max-width:1080px;margin:14px auto;padding:0 18px;display:grid;gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   .card h2{margin:0 0 4px;font-size:17px}
@@ -153,8 +145,9 @@
     .print-intro,.print-class-page{width:100%;margin:0;padding:0;page-break-after:always;break-after:page;break-inside:avoid;page-break-inside:avoid}
     .print-intro:last-child,.print-class-page:last-child{page-break-after:auto;break-after:auto}
     .print-intro h1{font-size:20px;margin:0 0 4mm}.print-intro p{font-size:12px;margin:1.5mm 0;color:#374151}
+    .print-header{display:flex;align-items:center;gap:4mm;margin-bottom:5mm;padding-bottom:3mm;border-bottom:2px solid #4f46e5}.print-header .print-logo{height:13mm;width:auto;flex:none}.print-header h1{margin:0;font-size:22px}.print-header p{margin:0}
     .print-summary{border:1px solid #9ca3af;border-radius:4px;padding:4mm;margin:5mm 0}.print-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}.print-summary-item{border:1px solid #d1d5db;padding:2mm;text-align:center}.print-summary-item b{display:block;font-size:15px}.print-summary-item span{font-size:10px;color:#4b5563}
-    .print-class-page{padding-top:0}.print-class-title{border-bottom:2px solid #111;padding-bottom:2mm;margin-bottom:2mm;display:flex;justify-content:space-between;align-items:baseline}.print-class-title h2{font-size:18px;margin:0}.print-class-title span{font-size:12px}.print-class-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-bottom:3mm}.print-class-stats div{border:1px solid #9ca3af;padding:1.8mm;text-align:center}.print-class-stats b{display:block;font-size:13px}.print-class-stats span{font-size:10px;color:#4b5563}.print-students{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;align-content:start}.print-student{font-size:10.5px;line-height:1.25;padding:1.1mm 0;border-bottom:1px solid #e5e7eb;display:flex;gap:2mm;min-width:0}.print-student .print-no{width:7mm;flex:none;color:#6b7280}.print-student .print-name{overflow-wrap:anywhere}.print-student .print-tags{color:#6b7280;margin-left:1mm}
+    .print-class-page{padding-top:0}.print-class-title{border-bottom:2px solid #111;padding-bottom:2mm;margin-bottom:2mm;display:flex;justify-content:space-between;align-items:baseline}.print-class-title h2{font-size:18px;margin:0}.print-class-title span{font-size:12px}.print-class-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin-bottom:3mm}.print-class-stats div{border:1px solid #9ca3af;padding:1.8mm;text-align:center}.print-class-stats b{display:block;font-size:13px}.print-class-stats span{font-size:10px;color:#4b5563}.print-students{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;align-content:start}.print-student{font-size:10.5px;line-height:1.25;padding:1.1mm 0;border-bottom:1px solid #e5e7eb;display:flex;gap:2mm;min-width:0}.print-student .print-no{width:7mm;flex:none;color:#6b7280}.print-student .print-name{overflow-wrap:anywhere}.print-student .print-tags{color:#6b7280;margin-left:1mm}
   }
   /* ===== results analytics ===== */
   .score-gauge{display:flex;align-items:center;gap:20px;background:linear-gradient(135deg,#eef2ff,#fafbff);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:14px 0}
@@ -220,42 +213,39 @@
   @media(max-width:760px){.preset-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:420px){.preset-grid{grid-template-columns:1fr}}
 </style>
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="assets/layout.css" media="screen">
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <h1>ClassG 智能分班系统 - 四步完成分班</h1>
-    <p>自动平衡人数、性别、成绩、标签，一键智能分班并导出。数据不会上传至服务器。</p>
-    <div class="stats">
-      <div><b>6</b>类约束条件</div>
-      <div><b>9</b>大场景一键配置</div>
-      <div><b>4</b>步完成分班</div>
-    </div>
-    <a class="help-link" href="help.html" target="_blank" rel="noopener">？ 查看帮助</a>
+    <img src="assets/mark.png" alt="" width="42" height="42">
+    <h1>CC智能均衡分班系统</h1>
+    <nav><a href="website/index.html" target="_blank" rel="noopener">产品介绍</a><a href="help.html" target="_blank" rel="noopener">帮助</a></nav>
   </div>
 </header>
 
 <main>
   <!-- 步骤向导 -->
   <div class="wizard" id="wizard">
-    <div class="wz-step active" data-step="1"><span class="wz-num">1</span><span>导入学生</span></div>
+    <button type="button" class="wz-step active" data-step="1"><span class="wz-num">1</span><span>导入学生</span></button>
     <div class="wz-link"></div>
-    <div class="wz-step" data-step="2"><span class="wz-num">2</span><span>识别字段</span></div>
+    <button type="button" class="wz-step" data-step="2"><span class="wz-num">2</span><span>识别字段</span></button>
     <div class="wz-link"></div>
-    <div class="wz-step" data-step="3"><span class="wz-num">3</span><span>设置规则</span></div>
+    <button type="button" class="wz-step" data-step="3"><span class="wz-num">3</span><span>设置规则</span></button>
     <div class="wz-link"></div>
-    <div class="wz-step" data-step="4"><span class="wz-num">4</span><span>分班结果</span></div>
+    <button type="button" class="wz-step" data-step="4"><span class="wz-num">4</span><span>分班结果</span></button>
   </div>
 
   <!-- STEP 1 -->
   <section class="card" id="importCard">
     <div class="card-title"><span class="wz-badge">1</span><h2>导入学生数据</h2></div>
-    <p class="sub">支持粘贴表格文本、上传 Excel(.xlsx/.xls) 或 CSV，也可手动添加。第一行应为表头。</p>
+    <p class="sub">支持 Excel（.xlsx、.xls）和 CSV。请将表头放在第一行，并包含「姓名」列。</p>
     <div class="tabs">
-      <div class="tab active" data-tab="file">导入文件</div>
-      <div class="tab" data-tab="paste">粘贴文本</div>
-      <div class="tab" data-tab="manual">手动添加</div>
-      <div class="tab" data-tab="demo">示例数据</div>
+      <button type="button" class="tab active" data-tab="file">导入文件</button>
+      <button type="button" class="tab" data-tab="paste">粘贴文本</button>
+      <button type="button" class="tab" data-tab="manual">手动添加</button>
+      <button type="button" class="tab" data-tab="demo">示例数据</button>
     </div>
 
     <div id="tab-file">
@@ -304,7 +294,7 @@
     <p class="sub">确认每一列的含义。系统已自动识别，可手动调整。成绩列可多选，标签/指定班级列亦可指定。</p>
     <div class="map-grid" id="mapGrid"></div>
     <div class="btnrow">
-      <button class="btn" id="buildStudentsBtn">生成分班学生 →</button>
+      <button class="btn" id="buildStudentsBtn">确认字段，设置规则 →</button>
       <button class="btn gray" id="backToImport">返回修改数据</button>
     </div>
   </section>
@@ -438,7 +428,7 @@
     <div class="warnbox hidden" id="settingWarn"></div>
 
     <div class="btnrow">
-      <button class="btn" id="runBtn">④ 一键分班</button>
+      <button class="btn" id="runBtn">一键分班</button>
       <button class="btn ghost" id="backToMap">返回字段</button>
     </div>
     <div class="hidden" id="runProgress">
@@ -487,7 +477,7 @@
 <footer>
   <div>所有计算在您的浏览器本地完成，数据不会上传至服务器。</div>
   <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <span>© 版权所有 Charlieliucc V1.2-2026.08.24</span>
+    <span>© 版权所有 Charlieliucc V2.0-2026.12.26</span>
     <a href="https://github.com/charlieliucc/class-grouping" target="_blank" rel="noopener" style="color:var(--accent,#2563eb);text-decoration:none">GitHub 仓库</a>
   </div>
 </footer>
@@ -551,6 +541,7 @@
 
   // ---------- 步骤向导切换 ----------
   function stepCardId(n){ return n===1?'importCard':(n===2?'mapCard':(n===3?'settingCard':'resultCard')); }
+  var currentStep = 0;
   function goStep(n, force){
     if(!force){
       if(n>=2 && !rawRows.length){ alert('请先在第 1 步「导入学生数据」完成数据导入。'); return; }
@@ -560,17 +551,26 @@
     for(var i=1;i<=4;i++){ $(stepCardId(i)).classList.toggle('hidden', i!==n); }
     document.querySelectorAll('#wizard .wz-step').forEach(function(s){
       var v=parseInt(s.dataset.step,10);
+      s.setAttribute('aria-current',v===n?'step':'false');
       s.classList.toggle('active', v===n);
       s.classList.toggle('done', v<n);
     });
-    if(n>=4) window.scrollTo({top:$('resultCard').offsetTop-10,behavior:'smooth'});
-    else window.scrollTo({top:$('wizard').offsetTop-8,behavior:'smooth'});
+    var initial = !currentStep;
+    currentStep=n;
+    if(initial) return;
+    var motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+    if(n>=4) window.scrollTo({top:$('resultCard').offsetTop-10,behavior:motion});
+    else window.scrollTo({top:$('wizard').offsetTop-8,behavior:motion});
   }
 
   // ---------- tabs ----------
   document.querySelectorAll('.tab').forEach(function(t){
+    t.setAttribute('aria-pressed',t.classList.contains('active'));
     t.addEventListener('click',function(){
-      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(function(x){
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed',x===t);
+      });
       t.classList.add('active');
       ['paste','file','manual','demo'].forEach(function(n){
         if(n===t.dataset.tab) show($('tab-'+n)); else hide($('tab-'+n));
@@ -2846,8 +2846,19 @@
     var all=classes.reduce(function(out,cl){return out.concat(cl);},[]), scoreVals=all.map(function(s){return s._score;}).filter(function(v){return isFinite(v);});
     var overall=scoreVals.length?scoreVals.reduce(function(a,b){return a+b;},0)/scoreVals.length:null;
     var a=computeAnalytics(ctx.res,ctx.N,settings,ctx.scoreCols,ctx.caps,settings.thresholds&&settings.thresholds.score!=null?settings.thresholds.score:0);
-    var intro='<section class="print-intro"><h1>分班结果打印</h1><p>当前查看方案：<b>'+esc(version?'V'+version.number+' · '+version.label:'当前方案')+'</b></p><p>生成时间：'+esc(new Date().toLocaleString('zh-CN'))+'　学生总数：'+all.length+'　班级数：'+ctx.N+'</p><div class="print-summary"><h3>分班结果摘要</h3><div class="print-summary-grid">'+[
-      ['学生总数',all.length+' 人'],['班级数',ctx.N+' 个'],['平均分',overall==null?'—':overall.toFixed(1)],['人数极差',a.sizeDiff+' 人'],['男生极差',a.gDiff['男']+' 人'],['女生极差',a.gDiff['女']+' 人'],['平均分极差',a.compAvgRange.toFixed(2)],['规则达成度',computeBalanceScore(a,settings,settings.thresholds&&settings.thresholds.score||0).score.toFixed(1)+'/100']
+    var scoreTh=settings.thresholds&&settings.thresholds.score!=null?settings.thresholds.score:0;
+    var bs=computeBalanceScore(a,settings,scoreTh);
+    var boys=all.filter(function(s){return s.gender==='男';}).length, girls=all.length-boys;
+    var maxBand=0; Object.keys(a.bandImb||{}).forEach(function(k){maxBand=Math.max(maxBand,a.bandImb[k]);});
+    var exHigh=[],exLow=[];
+    classes.forEach(function(cl){var vals=cl.filter(function(s){return isFinite(s._score);}).map(function(s){return s._score;}).sort(function(x,y){return x-y;});if(vals.length){exHigh.push(vals[vals.length-1]);exLow.push(vals[0]);}});
+    var highDiff=exHigh.length?(Math.max.apply(null,exHigh)-Math.min.apply(null,exHigh)):null;
+    var lowDiff=exLow.length?(Math.max.apply(null,exLow)-Math.min.apply(null,exLow)):null;
+    var intro='<section class="print-intro"><div class="print-header"><img class="print-logo" src="assets/mark.png" alt="" /><div><h1>CC智能均衡分班系统 · 分班结果</h1><p>当前查看方案：<b>'+esc(version?'V'+version.number+' · '+version.label:'当前方案')+'</b>　生成时间：'+esc(new Date().toLocaleString('zh-CN'))+'</p></div></div><div class="print-summary"><h3>数据看板 · 分班结果汇总</h3><div class="print-summary-grid">'+[
+      ['学生总数',all.length+' 人'],['班级数',ctx.N+' 个'],['规则达成度',bs.score.toFixed(1)+'/100'],['性别分布','男 '+boys+' / 女 '+girls],
+      ['人数极差',a.sizeDiff+' 人'],['平均分',overall==null?'—':overall.toFixed(1)],['平均分极差',a.compAvgRange.toFixed(2)+' 分'],['中位数极差',a.medianRange.toFixed(2)+' 分'],
+      ['方差极差',a.compVarRange.toFixed(2)],['档位最大极差',settings.band?(maxBand+' 人'):'未启用'],['男生极差',a.gDiff['男']+' 人'],['女生极差',a.gDiff['女']+' 人'],
+      ['最高分极差',highDiff==null?'—':highDiff.toFixed(2)+' 分'],['最低分极差',lowDiff==null?'—':lowDiff.toFixed(2)+' 分']
     ].map(function(x){return '<div class="print-summary-item"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>';}).join('')+'</div><p>0 分处理策略：'+esc(settings.zeroScorePolicy==='average'?'按平均分处理':(settings.zeroScorePolicy==='zero'?'按0分计算':'未涉及0分'))+'；本页显示学生原始成绩，分班计算使用对应的计算采用值。</p></div><p>以下为全部班级及全部学生名单。</p></section>';
     var pages=[intro], chunkSize=52;
     classes.forEach(function(cl,ci){
@@ -2855,7 +2866,7 @@
       for(var start=0;start<ordered.length;start+=chunkSize){
         var chunk=ordered.slice(start,start+chunkSize), suffix=start?'（续）':'';
         var vals=cl.filter(function(s){return isFinite(s._score);}).map(function(s){return s._score;}).sort(function(x,y){return x-y;}), avg=vals.length?vals.reduce(function(x,y){return x+y;},0)/vals.length:null, med=vals.length?(vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2):null;
-        var stats=[['人数',cl.length+' 人'],['男女比例','男'+cl.filter(function(s){return s.gender==='男';}).length+' / 女'+cl.filter(function(s){return s.gender==='女';}).length],['平均分',avg==null?'—':avg.toFixed(1)],['中位数',med==null?'—':med.toFixed(1)]];
+        var stats=[['人数',cl.length+' 人'],['男女比例','男'+cl.filter(function(s){return s.gender==='男';}).length+' / 女'+cl.filter(function(s){return s.gender==='女';}).length],['最高分',vals.length?vals[vals.length-1].toFixed(1):'—'],['最低分',vals.length?vals[0].toFixed(1):'—'],['平均分',avg==null?'—':avg.toFixed(1)],['中位数',med==null?'—':med.toFixed(1)]];
         pages.push('<section class="print-class-page"><div class="print-class-title"><h2>'+(ci+1)+'班'+suffix+'</h2><span>'+cl.length+'人'+(start?' · 本页 '+(start+1)+'–'+(start+chunk.length):'')+'</span></div><div class="print-class-stats">'+stats.map(function(x){return '<div><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>';}).join('')+'</div><div class="print-students">'+chunk.map(function(s,idx){return '<div class="print-student"><span class="print-no">'+(start+idx+1)+'.</span><span class="print-name">'+esc(s.name)+(s.sid?' · '+esc(s.sid):'')+(s.tags&&s.tags.length?'<span class="print-tags">['+esc(s.tags.join('、'))+']</span>':'')+'</span></div>';}).join('')+'</div></section>');
       }
     });
@@ -2879,13 +2890,13 @@
       var tag='';
       if(i===0) tag='班干部'; else if(i===1) tag='特长生';
       else if(i===20) tag='班干部'; else if(i===21) tag='特长生';
-      rows.push({姓名:name,学号:'S'+(1021+i),性别:g,语文:yu,数学:ma,英语:en,总分:yu+ma+en,标签:tag,备注:''});
+      rows.push({姓名:name,学号:'S'+(1021+i),性别:g,语文:yu,数学:ma,英语:en,'总分/300':yu+ma+en,标签:tag,备注:''});
     }
     // a twin pair
     rows[5].姓名='双胞胎甲'; rows[5].标签='双胞胎A';
     rows[6].姓名='双胞胎乙'; rows[6].标签='双胞胎A';
     rows[3].备注='4班';
-    var cols=[{key:'姓名',name:'姓名'},{key:'学号',name:'学号'},{key:'性别',name:'性别'},{key:'语文',name:'语文'},{key:'数学',name:'数学'},{key:'英语',name:'英语'},{key:'总分',name:'总分'},{key:'标签',name:'标签'},{key:'备注',name:'备注'}];
+    var cols=[{key:'姓名',name:'姓名'},{key:'学号',name:'学号'},{key:'性别',name:'性别'},{key:'语文',name:'语文'},{key:'数学',name:'数学'},{key:'英语',name:'英语'},{key:'总分/300',name:'总分/300'},{key:'标签',name:'标签'},{key:'备注',name:'备注'}];
     ingest(cols, rows);
     // auto switch to paste tab text for reference
   }
@@ -3148,6 +3159,7 @@
   renderEliteClassSelect();
   if(!document.querySelector('#groupsList .grp')) addGroupRow();
   goStep(1, true);
+  if(location.hash==='#demo') document.querySelector('[data-tab=demo]').click();
 })();
 </script>
 </body>

@@ -3,21 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClassG 智能分班系统 · 使用帮助</title>
+<title>CC智能均衡分班系统 · 使用帮助</title>
 <style>
   :root{--bg:#f5f7fb;--card:#fff;--ink:#1f2937;--muted:#64748b;--brand:#4f46e5;--soft:#eef2ff;--line:#e5e7eb;--ok:#166534;--warn:#9a3412}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
-  .hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:16px 20px 14px}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}.hero h1{margin:0 0 2px;font-size:20px;letter-spacing:.5px}.hero p{margin:0;opacity:.92;font-size:13px}.back{display:inline-block;margin-top:10px;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 11px;text-decoration:none;font-size:12px;background:rgba(255,255,255,.12)}
+  .wrap{max-width:980px;margin:auto;padding:0 16px}
   main{max-width:980px;margin:18px auto 50px;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
   h2{font-size:18px;margin:0 0 8px} h3{font-size:15px;margin:18px 0 4px} h4{font-size:14px;margin:16px 0 4px;color:var(--brand)} p{margin:6px 0;color:#334155}.muted{color:var(--muted);font-size:13px}.tip{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--ok);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}.warn{background:#fff7ed;border:1px solid #fed7aa;color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}
   table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#f8fafc;white-space:nowrap}.pill{display:inline-block;background:var(--soft);color:#3730a3;border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.flow div{background:#fafbff;border:1px solid #c7d2fe;border-radius:10px;padding:9px;text-align:center;font-size:13px}.flow b{display:block;color:var(--brand)}
   ul{margin:6px 0 0;padding-left:22px}li{margin:3px 0}.anchor{scroll-margin-top:12px}@media(max-width:650px){.flow{grid-template-columns:1fr 1fr}table{font-size:12px}th,td{padding:7px}}
   footer{max-width:980px;margin:10px auto 40px;padding:0 16px;color:var(--muted);font-size:12px}footer .links{margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="assets/layout.css" media="screen">
 </head>
 <body>
-<header class="hero"><div class="wrap"><h1>ClassG 智能分班系统 · 使用帮助</h1><a class="back" href="index.html">← 返回分班系统</a></div></header>
-<main>
+<header class="hero">
+  <div class="wrap">
+    <img src="assets/mark.png" alt="" width="42" height="42">
+    <h1>CC智能均衡分班系统</h1>
+    <nav><a href="index.html">返回分班</a></nav>
+  </div>
+</header>
+<main class="guide">
+  <h1>使用帮助</h1>
   <section class="card"><h2>推荐操作顺序</h2><p>先走完<a href="#steps">四个步骤</a>跑出第一版结果，再从基础规则开始逐项加强，只有在确有管理需求时再启用专项规则。</p><div class="flow"><div><b>1 · 导入学生</b>文件 / 粘贴 / 手动</div><div><b>2 · 识别字段</b>核对列含义</div><div><b>3 · 设置规则</b>选模式 + 微调</div><div><b>4 · 查看结果</b>看指标 + 对比</div></div><div class="tip">第一次使用建议先用「标准均衡」跑一版，确认字段和成绩范围正确后，再逐项增加规则并比较各方案的<a href="#metrics">指标</a>。</div></section>
 
   <section class="card" id="steps"><h2>四个步骤 · 每步做什么</h2>
@@ -25,10 +34,10 @@
     <p>把学生名单导入系统，支持四种方式：<b>上传文件</b>（Excel .xlsx/.xls 或 CSV）、<b>粘贴文本</b>（把表格内容直接粘进来）、<b>手动添加</b>（逐行录入）、<b>示例数据</b>（一键生成 400 名演示学生）。第一行应为表头，至少需要「姓名」列；建议同时含「性别」和成绩列。</p>
     <h4>需要准备什么样的 Excel？</h4>
     <p>表头一行，下面每行一个学生。列名最好清晰规范，系统会自动识别；例如：</p>
-    <table><thead><tr><th>姓名</th><th>性别</th><th>语文</th><th>数学</th><th>英语</th><th>标签</th><th>指定班级</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>姓名</th><th>性别</th><th>语文</th><th>数学</th><th>英语</th><th>标签</th><th>指定班级</th></tr></thead><tbody>
       <tr><td>张三</td><td>男</td><td>88</td><td>102</td><td>96</td><td>班干部</td><td>（留空）</td></tr>
       <tr><td>李四</td><td>女</td><td>76</td><td>118</td><td>85</td><td>特长生</td><td>3班</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <ul><li><b>性别：</b>写「男/女」即可，无法识别时会提示。</li><li><b>成绩列：</b>语文、数学、英语等单科成绩，或「总分」列，供成绩均衡使用。</li><li><b>标签：</b>如 班干部/特长生/双胞胎A，供标签约束使用。</li><li><b>指定班级：</b>填目标班号（如「3班」），用于班级锁定。</li></ul>
     <h4>识别满分（科目满分）</h4>
     <p>当选择「按科目均衡」时，系统需要知道每个科目的<b>满分</b>，才能把各科成绩统一换算成百分制再算综合分。建议直接把满分写进表头，系统会在数据质检时自动读取，无需手动再填：</p>
@@ -51,10 +60,10 @@
     <div class="warn">结果页顶部若显示「需要复核」并列出问题（如人数不均、成绩超差），说明当前规则组合仍可优化，建议回到第 3 步调整或点「针对优化」。</div>
   </section>
 
-  <section class="card" id="mode"><h2>均衡模式与常用场景</h2><p>先决定「按总分」还是「按科目」分班，再选择一键配置。系统会据此自动开启相应规则。</p><table><thead><tr><th>模式</th><th>适用场景</th><th>一键配置（预设）</th></tr></thead><tbody>
+  <section class="card" id="mode"><h2>均衡模式与常用场景</h2><p>先决定「按总分」还是「按科目」分班，再选择一键配置。系统会据此自动开启相应规则。</p><div class="table-scroll"><table><thead><tr><th>模式</th><th>适用场景</th><th>一键配置（预设）</th></tr></thead><tbody>
     <tr><td><span class="pill">按总分均衡</span></td><td>只有总分，或希望控制各班整体成绩差异。</td><td>标准均衡 / 尖子生均衡 / 低分生均衡 / 全层次均衡 / 设置重点班</td></tr>
     <tr><td><span class="pill">按科目均衡</span></td><td>已导入多科成绩，希望按单科或多科综合分分班。</td><td>科目基础均衡 / 多科综合均衡 / 重点科目均衡 / 科目分档打散</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <h3>各预设含义</h3>
   <ul>
     <li><b>标准均衡：</b>班级人数和总分均值基本均衡，最常用的默认项。</li>
@@ -70,13 +79,13 @@
   </ul>
   <div class="tip">预设只提供起点。选择后仍可在下方微调各项规则，每次只新增一类再重新分班、对比结果。</div></section>
 
-  <section class="card" id="score"><h2>成绩核算方式：先统一「综合成绩」口径</h2><p>用于把多科成绩合成为分班比较依据。勾选的项目会按等权组合，适用于学校确实采用这些指标评价班级的情况。</p><table><thead><tr><th>核算项</th><th>适合什么时候启用</th><th>注意事项</th></tr></thead><tbody>
+  <section class="card" id="score"><h2>成绩核算方式：先统一「综合成绩」口径</h2><p>用于把多科成绩合成为分班比较依据。勾选的项目会按等权组合，适用于学校确实采用这些指标评价班级的情况。</p><div class="table-scroll"><table><thead><tr><th>核算项</th><th>适合什么时候启用</th><th>注意事项</th></tr></thead><tbody>
     <tr><td><span class="pill">平均分</span></td><td>学校主要看各班总体平均分；默认应保留。</td><td>最直观，但可能掩盖高分段和低分段结构。</td></tr>
     <tr><td><span class="pill">优秀率</span></td><td>学校希望各班优秀生比例接近，避免尖子生集中。</td><td>需设置学校认可的优秀线；样本较小时波动明显。</td></tr>
     <tr><td><span class="pill">及格率</span></td><td>学校更重视基础达标和整体合格率。</td><td>适合基础差异较大的年级；不要只看及格率。</td></tr>
     <tr><td><span class="pill">等级率</span></td><td>学校按 A/B/C 等等级线考核，或有明确等级分界。</td><td>等级线应与校内口径一致，避免与优秀线重复代表同一层次。</td></tr>
     <tr><td><span class="pill">中位分</span></td><td>成绩有极端高分/低分，想减少异常值影响。</td><td>更稳健，但不等价于平均分；建议和平均分组合使用。</td></tr>
-  </tbody></table><div class="warn">没有明确学校口径时，不要一次勾选全部项目。组合越多，综合成绩含义越复杂；通常选择 1–3 项即可。</div></section>
+  </tbody></table></div><div class="warn">没有明确学校口径时，不要一次勾选全部项目。组合越多，综合成绩含义越复杂；通常选择 1–3 项即可。</div></section>
 
   <section class="card" id="subject"><h2>成绩均衡 · 按学科（均分优先级）</h2><p>让各学科单独参与均衡，并通过权重表达学校的重点科目。</p><ul><li><b>启用：</b>数学、语文等学科重要性不同，或只看综合分会出现某一科明显偏科。</li><li><b>不启用：</b>各科权重相同，且综合成绩已经足以代表学校口径。</li><li><b>怎么设：</b>普通科目权重 1；重点科目可设 2–3。不要把所有重点科目都设高，否则权重差异会失去意义。</li></ul></section>
 
@@ -101,7 +110,7 @@
   <div class="tip">每次只新增一类规则，再重新分班并对比各版本的「综合均衡度」和交叉验证。均衡度分数下降不一定代表方案变差，可能是新增规则让评价更加严格。</div></section>
 
   <section class="card" id="metrics"><h2>结果页指标 · 是什么意思</h2><p>结果页的「数据看板」用几个关键数字衡量分班是否均衡。每个指标表示「各班级之间这项数值差多少」，差值越小说明越均衡。绿色 = 达标，橙色 = 未达标，点击可查看各班具体差异。</p>
-  <table><thead><tr><th>指标</th><th>含义</th><th>怎么判断好坏</th></tr></thead><tbody>
+  <div class="table-scroll"><table><thead><tr><th>指标</th><th>含义</th><th>怎么判断好坏</th></tr></thead><tbody>
     <tr><td><span class="pill">当前规则达成度</span></td><td>把所有均衡维度按权重加权折算的 0–100 分，越高越符合你设定的规则。</td><td>≥90 优秀；75–89 良好；60–74 一般；&lt;60 偏差。若有硬约束违约（如人数溢出、条件组超限）会被强制压到 59 分以下。</td></tr>
     <tr><td><span class="pill">人数极差</span></td><td>人数最多的班减去人数最少的班。</td><td>≤ 1 人较理想；班级规模差异越大越不均衡。</td></tr>
     <tr><td><span class="pill">性别分布</span></td><td>全年级男生、女生总数；同时看各班男生、女生极差。</td><td>开启性别平衡时，男女极差应 ≤ 1。</td></tr>
@@ -112,7 +121,7 @@
     <tr><td><span class="pill">男生 / 女生极差</span></td><td>各班男生（或女生）人数最多班与最少班的差。</td><td>开启性别平衡时应 ≤ 1。</td></tr>
     <tr><td><span class="pill">最高分 / 最低分极差</span></td><td>各班最高分之间（或最低分之间）的最大差。</td><td>辅助观察尖子生或低分生是否过分集中；若重点班模式，最高分集中在重点班属正常。</td></tr>
     <tr><td><span class="pill">优秀率 / 及格率 / 等级率差</span></td><td>勾选了成绩核算后，各班达标（如 ≥90 分）学生占比的差。</td><td>越小说明各班达标比例越接近；与平均分互补，避免只看整体分而忽略达标分布。</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <h3>常见名词辨析</h3>
   <ul>
     <li><b>平均分 vs 中位数：</b>平均分受极端高分/低分影响大；中位数只看中间层，更稳健。两者都均衡更理想。</li>
@@ -122,12 +131,12 @@
   </ul>
   <div class="warn">「当前规则达成度」被硬约束规则（人数溢出、条件组超限、标签违约、同名冲突）直接影响；一旦这些硬约束不满足，分数会被限制，即使其他维度均衡也拿不到高分——这是为了提醒你方案当前「不可直接使用」。</div></section>
 
-  <section class="card"><h2>一套可直接套用的配置</h2><table><thead><tr><th>场景</th><th>建议启用</th></tr></thead><tbody><tr><td>普通均衡分班</td><td>标准均衡（性别平衡 + 平均分 + 成绩均衡）</td></tr><tr><td>优秀生均衡</td><td>尖子生均衡 或 平均分 + 优秀率 + 学科权重（重点科目 2）+ 档位分布；仍为平行分班，不设置重点班</td></tr><tr><td>基础差异较大的年级</td><td>平均分 + 及格率 + 方差均衡 + 后进生条件组</td></tr><tr><td>强调班内层次均衡</td><td>成绩均衡 + 方差均衡 + 档位分布；必要时再加条件组</td></tr><tr><td>多科偏科明显</td><td>按科目均衡 → 重点科目均衡（为不同科目设权重）</td></tr><tr><td>设置重点班</td><td>高分学生按重点班容量优先分配；普通班之间继续均衡</td></tr></tbody></table><div class="tip">每次只新增一类规则，再重新分班并查看结果页的「综合均衡度」和交叉验证。</div></section>
+  <section class="card"><h2>一套可直接套用的配置</h2><div class="table-scroll"><table><thead><tr><th>场景</th><th>建议启用</th></tr></thead><tbody><tr><td>普通均衡分班</td><td>标准均衡（性别平衡 + 平均分 + 成绩均衡）</td></tr><tr><td>优秀生均衡</td><td>尖子生均衡 或 平均分 + 优秀率 + 学科权重（重点科目 2）+ 档位分布；仍为平行分班，不设置重点班</td></tr><tr><td>基础差异较大的年级</td><td>平均分 + 及格率 + 方差均衡 + 后进生条件组</td></tr><tr><td>强调班内层次均衡</td><td>成绩均衡 + 方差均衡 + 档位分布；必要时再加条件组</td></tr><tr><td>多科偏科明显</td><td>按科目均衡 → 重点科目均衡（为不同科目设权重）</td></tr><tr><td>设置重点班</td><td>高分学生按重点班容量优先分配；普通班之间继续均衡</td></tr></tbody></table></div><div class="tip">每次只新增一类规则，再重新分班并查看结果页的「综合均衡度」和交叉验证。</div></section>
 </main>
 <footer>
   <div>所有计算在您的浏览器本地完成，数据不会上传至服务器。</div>
   <div class="links">
-    <span>© 版权所有 Charlieliucc V1.2-2026.08.24</span>
+    <span>© 版权所有 Charlieliucc V2.0-2026.12.26</span>
     <a href="https://github.com/charlieliucc/class-grouping" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none">GitHub 仓库</a>
   </div>
 </footer>

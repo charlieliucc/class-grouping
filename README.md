@@ -1,4 +1,4 @@
-# ClassG 智能分班系统 · 阳光均衡分班
+# CC智能均衡分班系统 · 阳光均衡分班
 
 多维约束算法，自动平衡人数 / 性别 / 成绩 / 标签，一键科学分班并导出。
 
@@ -65,6 +65,8 @@
 
 ```
 class-grouping/
+├── website/index.html  # 产品介绍页
+├── assets/             # 品牌图标与界面样式
 ├── index.html          # 主程序（单页应用，含全部逻辑与样式）
 ├── help.html           # 规则选择帮助页面
 ├── vendor/
@@ -76,8 +78,10 @@ class-grouping/
 
 在浏览器中直接打开 `index.html` 即可使用，无需安装或联网。
 
+[产品介绍页](website/index.html) 与 [单文件展示版](website/CC智能均衡分班系统.html) 均放在 website 目录。展示版内嵌图标，单独复制即可浏览。要使用分班和帮助入口，请保留原目录结构。
+
 ## 版权
 
-© 版权所有 Charlie Liu V1.1 · 2026.08.20
+© 版权所有 Charlie Liu V2.0-2026.12.26
 
 GitHub 仓库：https://github.com/charlieliucc/class-grouping
